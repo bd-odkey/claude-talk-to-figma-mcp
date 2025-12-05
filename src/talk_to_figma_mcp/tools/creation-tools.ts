@@ -622,7 +622,7 @@ export function registerCreationTools(server: McpServer): void {
   // Create Design from Schema Tool
   server.tool(
     "create_design_from_schema",
-    "Create a complete design in Figma based on a JSON schema structure. This tool processes structured design data from Claude and creates all necessary frames, elements, and layouts.",
+    "Create a complete design in Figma based on a JSON schema structure. Supports frames, text, rectangles, and component instances with dynamic props. Component instances can use either nodeId (for local components) or componentKey (for library components), and props can be set to customize the instance content.",
     {
       design: z.object({
         meta: z.object({
@@ -674,7 +674,40 @@ export function registerCreationTools(server: McpServer): void {
               y: z.number().optional(),
             }).optional()
           }).optional(),
-          children: z.array(z.any()).optional() // Recursive structure, simplified for now
+          children: z.array(
+            z.union([
+              // Frame type
+              z.object({
+                type: z.literal("frame"),
+                name: z.string(),
+                layout: z.any().optional(),
+                style: z.any().optional(),
+                children: z.array(z.any()).optional()
+              }),
+              // Text type
+              z.object({
+                type: z.literal("text"),
+                name: z.string(),
+                content: z.string(),
+                style: z.any().optional()
+              }),
+              // Rectangle type
+              z.object({
+                type: z.literal("rectangle"),
+                name: z.string(),
+                style: z.any().optional()
+              }),
+              // Component Instance type
+              z.object({
+                type: z.literal("component-instance"),
+                name: z.string(),
+                nodeId: z.string().optional().describe("Node ID for local components"),
+                componentKey: z.string().optional().describe("Component key for library components"),
+                props: z.record(z.any()).optional().describe("Properties to set on the component instance"),
+                style: z.any().optional()
+              })
+            ])
+          ).optional().describe("Child elements including frames, text, rectangles, and component instances")
         })
       }).describe("Complete design structure following the JSON schema")
     },
