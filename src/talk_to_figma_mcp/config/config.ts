@@ -16,7 +16,7 @@ export const WS_URL = serverUrl === 'localhost' ? `ws://${serverUrl}` : `wss://$
 
 // Configuración del servidor MCP
 export const SERVER_CONFIG = {
-  name: "ClaudeTalkToFigmaMCP",
-  description: "Claude MCP Plugin for Figma",
-  version: "0.4.0",
+  name: "CustomClaudeMCP",
+  description: "Custom Claude MCP Plugin for Figma",
+  version: "0.6.1",
 };

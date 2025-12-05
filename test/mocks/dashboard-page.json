@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "name": "Dashboard Design",
+    "description": "Simple dashboard with stats and navigation",
+    "artboardSize": {
+      "width": 1200,
+      "height": 800
+    },
+    "designSystem": {
+      "colors": {
+        "primary": "#6366F1",
+        "secondary": "#8B5CF6",
+        "background": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "text": "#1E293B",
+        "textMuted": "#64748B",
+        "border": "#E2E8F0",
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "error": "#EF4444"
+      },
+      "spacing": {
+        "xs": 4,
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32
+      }
+    }
+  },
+  "rootFrame": {
+    "type": "frame",
+    "name": "Dashboard",
+    "layout": {
+      "enabled": true,
+      "direction": "horizontal",
+      "spacing": 0,
+      "padding": {
+        "all": 0
+      }
+    },
+    "style": {
+      "fill": [
+        {
+          "type": "solid",
+          "color": "#F8FAFC"
+        }
+      ],
+      "dimensions": {
+        "width": 1200,
+        "height": 800,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "children": [
+      {
+        "type": "frame",
+        "name": "Sidebar",
+        "layout": {
+          "enabled": true,
+          "direction": "vertical",
+          "spacing": 16,
+          "padding": {
+            "all": 24
+          }
+        },
+        "style": {
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#FFFFFF"
+            }
+          ],
+          "stroke": {
+            "color": "#E2E8F0",
+            "width": 1
+          },
+          "dimensions": {
+            "width": 250,
+            "height": 800
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "App Title",
+            "content": "Dashboard",
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1E293B"
+                }
+              ]
+            }
+          },
+          {
+            "type": "frame",
+            "name": "Navigation",
+            "layout": {
+              "enabled": true,
+              "direction": "vertical",
+              "spacing": 8
+            },
+            "style": {
+              "dimensions": {
+                "width": 202,
+                "height": 200
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "name": "Home Link",
+                "content": "🏠 Home",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#6366F1"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "name": "Analytics Link",
+                "content": "📊 Analytics",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#64748B"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "name": "Settings Link",
+                "content": "⚙️ Settings",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#64748B"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "frame",
+        "name": "Main Content",
+        "layout": {
+          "enabled": true,
+          "direction": "vertical",
+          "spacing": 24,
+          "padding": {
+            "all": 32
+          }
+        },
+        "style": {
+          "dimensions": {
+            "width": 950,
+            "height": 800
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "Page Title",
+            "content": "Welcome back, User!",
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1E293B"
+                }
+              ]
+            }
+          },
+          {
+            "type": "frame",
+            "name": "Stats Row",
+            "layout": {
+              "enabled": true,
+              "direction": "horizontal",
+              "spacing": 24
+            },
+            "style": {
+              "dimensions": {
+                "width": 886,
+                "height": 120
+              }
+            },
+            "children": [
+              {
+                "type": "frame",
+                "name": "Stat Card 1",
+                "layout": {
+                  "enabled": true,
+                  "direction": "vertical",
+                  "spacing": 8,
+                  "padding": {
+                    "all": 20
+                  }
+                },
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#FFFFFF"
+                    }
+                  ],
+                  "stroke": {
+                    "color": "#E2E8F0",
+                    "width": 1
+                  },
+                  "cornerRadius": 8,
+                  "dimensions": {
+                    "width": 280,
+                    "height": 120
+                  }
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "name": "Stat 1 Title",
+                    "content": "Total Users",
+                    "style": {
+                      "fill": [
+                        {
+                          "type": "solid",
+                          "color": "#64748B"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "name": "Stat 1 Value",
+                    "content": "12,543",
+                    "style": {
+                      "fill": [
+                        {
+                          "type": "solid",
+                          "color": "#1E293B"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "frame",
+                "name": "Stat Card 2",
+                "layout": {
+                  "enabled": true,
+                  "direction": "vertical",
+                  "spacing": 8,
+                  "padding": {
+                    "all": 20
+                  }
+                },
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#FFFFFF"
+                    }
+                  ],
+                  "stroke": {
+                    "color": "#E2E8F0",
+                    "width": 1
+                  },
+                  "cornerRadius": 8,
+                  "dimensions": {
+                    "width": 280,
+                    "height": 120
+                  }
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "name": "Stat 2 Title",
+                    "content": "Revenue",
+                    "style": {
+                      "fill": [
+                        {
+                          "type": "solid",
+                          "color": "#64748B"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "name": "Stat 2 Value",
+                    "content": "$84,392",
+                    "style": {
+                      "fill": [
+                        {
+                          "type": "solid",
+                          "color": "#10B981"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "frame",
+                "name": "Stat Card 3",
+                "layout": {
+                  "enabled": true,
+                  "direction": "vertical",
+                  "spacing": 8,
+                  "padding": {
+                    "all": 20
+                  }
+                },
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#FFFFFF"
+                    }
+                  ],
+                  "stroke": {
+                    "color": "#E2E8F0",
+                    "width": 1
+                  },
+                  "cornerRadius": 8,
+                  "dimensions": {
+                    "width": 280,
+                    "height": 120
+                  }
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "name": "Stat 3 Title",
+                    "content": "Growth Rate",
+                    "style": {
+                      "fill": [
+                        {
+                          "type": "solid",
+                          "color": "#64748B"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "name": "Stat 3 Value",
+                    "content": "+24.5%",
+                    "style": {
+                      "fill": [
+                        {
+                          "type": "solid",
+                          "color": "#6366F1"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

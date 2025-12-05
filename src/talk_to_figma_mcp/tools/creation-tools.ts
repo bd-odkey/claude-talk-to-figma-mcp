@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { sendCommandToFigma } from "../utils/websocket";
+import { sendCommandToFigma } from "../utils/websocket.js";
+import { validateSchemaDesign } from "../utils/schema-processor.js";
 
 /**
  * Register creation tools to the MCP server
@@ -611,6 +612,294 @@ export function registerCreationTools(server: McpServer): void {
             {
               type: "text",
               text: `Error flattening node: ${error instanceof Error ? error.message : String(error)}`
+            }
+          ]
+        };
+      }
+    }
+  );
+
+  // Create Design from Schema Tool
+  server.tool(
+    "create_design_from_schema",
+    "Create a complete design in Figma based on a JSON schema structure. This tool processes structured design data from Claude and creates all necessary frames, elements, and layouts.",
+    {
+      design: z.object({
+        meta: z.object({
+          version: z.string().optional(),
+          name: z.string().describe("Design name"),
+          description: z.string().optional().describe("Design description"),
+          artboardSize: z.object({
+            width: z.number().describe("Artboard width in pixels"),
+            height: z.number().describe("Artboard height in pixels"),
+          }),
+          designSystem: z.object({
+            colors: z.record(z.string().regex(/^#[0-9A-Fa-f]{6}$/)).optional().describe("Color palette with HEX values"),
+            typography: z.record(z.any()).optional().describe("Typography definitions"),
+            spacing: z.record(z.number()).optional().describe("Spacing scale")
+          }).optional()
+        }),
+        rootFrame: z.object({
+          type: z.enum(["frame", "component"]),
+          name: z.string(),
+          componentKey: z.string().optional(),
+          layout: z.object({
+            enabled: z.boolean().default(true),
+            direction: z.enum(["horizontal", "vertical"]),
+            spacing: z.number().default(0),
+            padding: z.object({
+              top: z.number().optional(),
+              right: z.number().optional(),
+              bottom: z.number().optional(),
+              left: z.number().optional(),
+              horizontal: z.number().optional(),
+              vertical: z.number().optional(),
+              all: z.number().optional(),
+            }).optional()
+          }).optional(),
+          style: z.object({
+            fill: z.array(z.object({
+              type: z.literal("solid"),
+              color: z.string().regex(/^#[0-9A-Fa-f]{6}$/)
+            })).optional(),
+            stroke: z.object({
+              color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+              width: z.number().optional()
+            }).optional(),
+            cornerRadius: z.number().optional(),
+            dimensions: z.object({
+              width: z.number().optional(),
+              height: z.number().optional(),
+              x: z.number().optional(),
+              y: z.number().optional(),
+            }).optional()
+          }).optional(),
+          children: z.array(z.any()).optional() // Recursive structure, simplified for now
+        })
+      }).describe("Complete design structure following the JSON schema")
+    },
+    async ({ design }) => {
+      try {
+        // Validate the design structure
+        const validation = validateSchemaDesign(design);
+        if (!validation.valid) {
+          return {
+            content: [
+              {
+                type: "text",
+                text: `Invalid design structure: ${validation.errors.join(", ")}`
+              }
+            ]
+          };
+        }
+
+        try {
+          // Create the root frame based on artboard size
+          const rootFrame = await sendCommandToFigma("create_frame", {
+            x: 0,
+            y: 0,
+            width: design.meta.artboardSize.width,
+            height: design.meta.artboardSize.height,
+            name: design.meta.name,
+            fillColor: design.rootFrame.style?.fill?.[0]?.color
+              ? (() => {
+                  const hex = design.rootFrame.style.fill[0].color;
+                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                  return result ? {
+                    r: parseInt(result[1], 16) / 255,
+                    g: parseInt(result[2], 16) / 255,
+                    b: parseInt(result[3], 16) / 255,
+                    a: 1
+                  } : { r: 1, g: 1, b: 1, a: 1 };
+                })()
+              : { r: 1, g: 1, b: 1, a: 1 }
+          }) as { id: string; name: string };
+
+          const createdNodes = [{ id: rootFrame.id, name: rootFrame.name, type: "frame" }];
+          let successCount = 1;
+
+          // Process children if they exist
+          if (design.rootFrame.children && design.rootFrame.children.length > 0) {
+            for (const child of design.rootFrame.children) {
+              try {
+                let result: { id: string; name: string } | null = null;
+
+                if (child.type === "frame") {
+                  result = await sendCommandToFigma("create_frame", {
+                    x: child.style?.dimensions?.x || 0,
+                    y: child.style?.dimensions?.y || 0,
+                    width: child.style?.dimensions?.width || 100,
+                    height: child.style?.dimensions?.height || 100,
+                    name: child.name,
+                    parentId: rootFrame.id,
+                    fillColor: child.style?.fill?.[0]?.color
+                      ? (() => {
+                          const hex = child.style.fill[0].color;
+                          const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                          return result ? {
+                            r: parseInt(result[1], 16) / 255,
+                            g: parseInt(result[2], 16) / 255,
+                            b: parseInt(result[3], 16) / 255,
+                            a: 1
+                          } : undefined;
+                        })()
+                      : undefined,
+                    strokeColor: child.style?.stroke?.color
+                      ? (() => {
+                          const hex = child.style.stroke.color;
+                          const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                          return result ? {
+                            r: parseInt(result[1], 16) / 255,
+                            g: parseInt(result[2], 16) / 255,
+                            b: parseInt(result[3], 16) / 255,
+                            a: 1
+                          } : undefined;
+                        })()
+                      : undefined,
+                    strokeWeight: child.style?.stroke?.width
+                  }) as { id: string; name: string };
+                } else if (child.type === "text") {
+                  result = await sendCommandToFigma("create_text", {
+                    x: child.style?.dimensions?.x || 0,
+                    y: child.style?.dimensions?.y || 0,
+                    text: (child as any).content || "Text",
+                    name: child.name,
+                    parentId: rootFrame.id,
+                    fontColor: child.style?.fill?.[0]?.color
+                      ? (() => {
+                          const hex = child.style.fill[0].color;
+                          const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                          return result ? {
+                            r: parseInt(result[1], 16) / 255,
+                            g: parseInt(result[2], 16) / 255,
+                            b: parseInt(result[3], 16) / 255,
+                            a: 1
+                          } : undefined;
+                        })()
+                      : undefined
+                  }) as { id: string; name: string };
+                } else if (child.type === "rectangle") {
+                  result = await sendCommandToFigma("create_rectangle", {
+                    x: child.style?.dimensions?.x || 0,
+                    y: child.style?.dimensions?.y || 0,
+                    width: child.style?.dimensions?.width || 100,
+                    height: child.style?.dimensions?.height || 100,
+                    name: child.name,
+                    parentId: rootFrame.id
+                  }) as { id: string; name: string };
+                }
+
+                if (result) {
+                  createdNodes.push({ id: result.id, name: result.name, type: child.type });
+                  successCount++;
+
+                  // Process grandchildren for frames
+                  if (child.type === "frame" && (child as any).children) {
+                    for (const grandchild of (child as any).children) {
+                      try {
+                        let grandResult: { id: string; name: string } | null = null;
+
+                        if (grandchild.type === "text") {
+                          grandResult = await sendCommandToFigma("create_text", {
+                            x: grandchild.style?.dimensions?.x || 0,
+                            y: grandchild.style?.dimensions?.y || 0,
+                            text: grandchild.content || "Text",
+                            name: grandchild.name,
+                            parentId: result.id,
+                            fontColor: grandchild.style?.fill?.[0]?.color
+                              ? (() => {
+                                  const hex = grandchild.style.fill[0].color;
+                                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                                  return result ? {
+                                    r: parseInt(result[1], 16) / 255,
+                                    g: parseInt(result[2], 16) / 255,
+                                    b: parseInt(result[3], 16) / 255,
+                                    a: 1
+                                  } : undefined;
+                                })()
+                              : undefined
+                          }) as { id: string; name: string };
+                        } else if (grandchild.type === "frame") {
+                          grandResult = await sendCommandToFigma("create_frame", {
+                            x: grandchild.style?.dimensions?.x || 0,
+                            y: grandchild.style?.dimensions?.y || 0,
+                            width: grandchild.style?.dimensions?.width || 100,
+                            height: grandchild.style?.dimensions?.height || 100,
+                            name: grandchild.name,
+                            parentId: result.id,
+                            fillColor: grandchild.style?.fill?.[0]?.color
+                              ? (() => {
+                                  const hex = grandchild.style.fill[0].color;
+                                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                                  return result ? {
+                                    r: parseInt(result[1], 16) / 255,
+                                    g: parseInt(result[2], 16) / 255,
+                                    b: parseInt(result[3], 16) / 255,
+                                    a: 1
+                                  } : undefined;
+                                })()
+                              : undefined,
+                            strokeColor: grandchild.style?.stroke?.color
+                              ? (() => {
+                                  const hex = grandchild.style.stroke.color;
+                                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                                  return result ? {
+                                    r: parseInt(result[1], 16) / 255,
+                                    g: parseInt(result[2], 16) / 255,
+                                    b: parseInt(result[3], 16) / 255,
+                                    a: 1
+                                  } : undefined;
+                                })()
+                              : undefined,
+                            strokeWeight: grandchild.style?.stroke?.width
+                          }) as { id: string; name: string };
+                        }
+
+                        if (grandResult) {
+                          createdNodes.push({ id: grandResult.id, name: grandResult.name, type: grandchild.type });
+                          successCount++;
+                        }
+                      } catch (grandchildError) {
+                        console.warn(`Failed to create grandchild ${grandchild.name}:`, grandchildError);
+                      }
+                    }
+                  }
+                }
+              } catch (childError) {
+                console.warn(`Failed to create child ${child.name}:`, childError);
+              }
+            }
+          }
+
+          const nodesList = createdNodes
+            .map(node => `• ${node.name} (ID: ${node.id})`)
+            .join("\n");
+
+          return {
+            content: [
+              {
+                type: "text",
+                text: `Successfully created design "${design.meta.name}" with ${successCount} elements\n\nRoot Frame ID: ${rootFrame.id}\n\nCreated Nodes:\n${nodesList}`
+              }
+            ]
+          };
+        } catch (processingError) {
+          return {
+            content: [
+              {
+                type: "text",
+                text: `Error creating design: ${processingError instanceof Error ? processingError.message : String(processingError)}`
+              }
+            ]
+          };
+        }
+
+      } catch (error) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Error creating design from schema: ${error instanceof Error ? error.message : String(error)}`
             }
           ]
         };

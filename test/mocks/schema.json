@@ -1,0 +1,282 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Figma Page Design Schema",
+  "description": "JSON schema for creating Figma page designs via WebSocket server implementation",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "default": "1.0.0"
+        },
+        "name": {
+          "type": "string",
+          "description": "Page design name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Page design description"
+        },
+        "artboardSize": {
+          "type": "object",
+          "properties": {
+            "width": {"type": "number"},
+            "height": {"type": "number"}
+          },
+          "required": ["width", "height"]
+        },
+        "designSystem": {
+          "type": "object",
+          "properties": {
+            "colors": {
+              "type": "object",
+              "patternProperties": {
+                "^.*$": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$",
+                  "description": "HEX color format only (e.g., #FF0000)"
+                }
+              }
+            },
+            "typography": {
+              "type": "object",
+              "patternProperties": {
+                "^.*$": {
+                  "type": "object",
+                  "properties": {
+                    "fontFamily": {"type": "string"},
+                    "fontSize": {"type": "number"},
+                    "fontWeight": {"type": "number"},
+                    "lineHeight": {"type": "number"},
+                    "letterSpacing": {"type": "number"}
+                  }
+                }
+              }
+            },
+            "spacing": {
+              "type": "object",
+              "patternProperties": {
+                "^.*$": {"type": "number"}
+              }
+            }
+          }
+        }
+      },
+      "required": ["name", "artboardSize"]
+    },
+    "rootFrame": {
+      "$ref": "#/definitions/frameNode"
+    }
+  },
+  "required": ["meta", "rootFrame"],
+  "definitions": {
+    "frameNode": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["frame", "component"]
+        },
+        "name": {
+          "type": "string",
+          "description": "Node name in Figma"
+        },
+        "componentKey": {
+          "type": "string",
+          "description": "Key for component instance creation"
+        },
+        "layout": {
+          "$ref": "#/definitions/autoLayout"
+        },
+        "style": {
+          "$ref": "#/definitions/nodeStyle"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {"$ref": "#/definitions/frameNode"},
+              {"$ref": "#/definitions/textNode"},
+              {"$ref": "#/definitions/elementNode"},
+              {"$ref": "#/definitions/componentInstanceNode"}
+            ]
+          }
+        }
+      },
+      "required": ["type", "name"]
+    },
+    "autoLayout": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AutoLayout for this frame"
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["horizontal", "vertical"],
+          "description": "AutoLayout direction - maps to Figma layoutMode"
+        },
+        "spacing": {
+          "type": "number",
+          "description": "Gap between items in pixels",
+          "default": 0
+        },
+        "padding": {
+          "type": "object",
+          "description": "Padding values - individual values take priority over shorthand",
+          "properties": {
+            "top": {"type": "number"},
+            "right": {"type": "number"},
+            "bottom": {"type": "number"},
+            "left": {"type": "number"},
+            "horizontal": {"type": "number", "description": "Applied to left/right if individual values not set"},
+            "vertical": {"type": "number", "description": "Applied to top/bottom if individual values not set"},
+            "all": {"type": "number", "description": "Applied to all sides if other values not set"}
+          }
+        }
+      },
+      "required": ["enabled", "direction"]
+    },
+    "nodeStyle": {
+      "type": "object",
+      "description": "Styling properties supported by WebSocket server",
+      "properties": {
+        "fill": {
+          "type": "array",
+          "description": "Fill colors - only solid colors with HEX format supported",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["solid"],
+                "description": "Only solid fills are supported"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "description": "HEX color format (e.g., #FF0000)"
+              }
+            },
+            "required": ["type", "color"]
+          }
+        },
+        "stroke": {
+          "type": "object",
+          "description": "Stroke styling with HEX color",
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "HEX color format (e.g., #FF0000)"
+            },
+            "width": {
+              "type": "number",
+              "description": "Stroke width in pixels",
+              "minimum": 0
+            }
+          },
+          "required": ["color"]
+        },
+        "cornerRadius": {
+          "type": "number",
+          "description": "Corner radius in pixels (uniform for all corners)",
+          "minimum": 0
+        },
+        "dimensions": {
+          "type": "object",
+          "description": "Node dimensions for frames and shapes",
+          "properties": {
+            "width": {"type": "number", "minimum": 1},
+            "height": {"type": "number", "minimum": 1},
+            "x": {"type": "number"},
+            "y": {"type": "number"}
+          }
+        }
+      }
+    },
+    "textNode": {
+      "type": "object",
+      "description": "Text node - only basic text content supported",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "text"
+        },
+        "name": {
+          "type": "string",
+          "description": "Text node name in Figma"
+        },
+        "content": {
+          "type": "string",
+          "description": "Text content to display"
+        },
+        "style": {
+          "$ref": "#/definitions/nodeStyle"
+        }
+      },
+      "required": ["type", "name", "content"]
+    },
+    "elementNode": {
+      "type": "object",
+      "description": "Shape node - only rectangle is currently supported",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["rectangle"],
+          "description": "Only rectangle shapes are supported by WebSocket server"
+        },
+        "name": {
+          "type": "string",
+          "description": "Shape node name in Figma"
+        },
+        "style": {
+          "$ref": "#/definitions/nodeStyle"
+        }
+      },
+      "required": ["type", "name"]
+    },
+    "componentInstanceNode": {
+      "type": "object",
+      "description": "Component instance node with optional text overrides",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "component-instance"
+        },
+        "name": {
+          "type": "string",
+          "description": "Instance node name in Figma"
+        },
+        "componentKey": {
+          "type": "string",
+          "description": "Component key to create instance from (must exist in Figma file)"
+        },
+        "style": {
+          "$ref": "#/definitions/nodeStyle"
+        },
+        "children": {
+          "type": "array",
+          "description": "Text nodes for text overrides only - will be applied as component overrides",
+          "items": {
+            "$ref": "#/definitions/textNode"
+          }
+        },
+        "props": {
+          "type": "object",
+          "description": "Key-value pairs for component property overrides (e.g., label, text)",
+          "patternProperties": {
+            "^.*$": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": ["type", "name", "componentKey"]
+    }
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "name": "Login Page Design",
+    "description": "Simple login page with email and password fields",
+    "artboardSize": {
+      "width": 375,
+      "height": 812
+    },
+    "designSystem": {
+      "colors": {
+        "primary": "#007AFF",
+        "background": "#F2F2F7",
+        "text": "#1D1D1F",
+        "textSecondary": "#8E8E93",
+        "white": "#FFFFFF",
+        "border": "#E5E5E7"
+      },
+      "typography": {
+        "heading": {
+          "fontFamily": "SF Pro Display",
+          "fontSize": 28,
+          "fontWeight": 700,
+          "lineHeight": 34
+        },
+        "body": {
+          "fontFamily": "SF Pro Text",
+          "fontSize": 16,
+          "fontWeight": 400,
+          "lineHeight": 22
+        },
+        "caption": {
+          "fontFamily": "SF Pro Text",
+          "fontSize": 14,
+          "fontWeight": 400,
+          "lineHeight": 18
+        }
+      },
+      "spacing": {
+        "xs": 4,
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "xxl": 48
+      }
+    }
+  },
+  "rootFrame": {
+    "type": "frame",
+    "name": "Login Screen",
+    "layout": {
+      "enabled": true,
+      "direction": "vertical",
+      "spacing": 0,
+      "padding": {
+        "all": 24
+      }
+    },
+    "style": {
+      "fill": [
+        {
+          "type": "solid",
+          "color": "#F2F2F7"
+        }
+      ],
+      "dimensions": {
+        "width": 375,
+        "height": 812,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "children": [
+      {
+        "type": "frame",
+        "name": "Header",
+        "layout": {
+          "enabled": true,
+          "direction": "vertical",
+          "spacing": 8,
+          "padding": {
+            "vertical": 48,
+            "horizontal": 0
+          }
+        },
+        "style": {
+          "dimensions": {
+            "width": 327,
+            "height": 120
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "Welcome Title",
+            "content": "Welcome Back",
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#1D1D1F"
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "name": "Subtitle",
+            "content": "Sign in to your account",
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#8E8E93"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "frame",
+        "name": "Form Container",
+        "layout": {
+          "enabled": true,
+          "direction": "vertical",
+          "spacing": 16,
+          "padding": {
+            "all": 0
+          }
+        },
+        "style": {
+          "dimensions": {
+            "width": 327,
+            "height": 200
+          }
+        },
+        "children": [
+          {
+            "type": "frame",
+            "name": "Email Field",
+            "layout": {
+              "enabled": true,
+              "direction": "vertical",
+              "spacing": 8
+            },
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#FFFFFF"
+                }
+              ],
+              "stroke": {
+                "color": "#E5E5E7",
+                "width": 1
+              },
+              "cornerRadius": 8,
+              "dimensions": {
+                "width": 327,
+                "height": 56
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "name": "Email Label",
+                "content": "Email",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#8E8E93"
+                    }
+                  ],
+                  "dimensions": {
+                    "x": 16,
+                    "y": 8
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "name": "Email Input Placeholder",
+                "content": "Enter your email address",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#1D1D1F"
+                    }
+                  ],
+                  "dimensions": {
+                    "x": 16,
+                    "y": 28
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "frame",
+            "name": "Password Field",
+            "layout": {
+              "enabled": true,
+              "direction": "vertical",
+              "spacing": 8
+            },
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#FFFFFF"
+                }
+              ],
+              "stroke": {
+                "color": "#E5E5E7",
+                "width": 1
+              },
+              "cornerRadius": 8,
+              "dimensions": {
+                "width": 327,
+                "height": 56
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "name": "Password Label",
+                "content": "Password",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#8E8E93"
+                    }
+                  ],
+                  "dimensions": {
+                    "x": 16,
+                    "y": 8
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "name": "Password Input Placeholder",
+                "content": "••••••••",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#1D1D1F"
+                    }
+                  ],
+                  "dimensions": {
+                    "x": 16,
+                    "y": 28
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "frame",
+            "name": "Sign In Button",
+            "layout": {
+              "enabled": true,
+              "direction": "horizontal",
+              "spacing": 0,
+              "padding": {
+                "all": 16
+              }
+            },
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#007AFF"
+                }
+              ],
+              "cornerRadius": 8,
+              "dimensions": {
+                "width": 327,
+                "height": 52
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "name": "Button Text",
+                "content": "Sign In",
+                "style": {
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#FFFFFF"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "frame",
+        "name": "Footer",
+        "layout": {
+          "enabled": true,
+          "direction": "horizontal",
+          "spacing": 4,
+          "padding": {
+            "vertical": 32,
+            "horizontal": 0
+          }
+        },
+        "style": {
+          "dimensions": {
+            "width": 327,
+            "height": 80
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "Footer Text",
+            "content": "Don't have an account?",
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#8E8E93"
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "name": "Sign Up Link",
+            "content": "Sign Up",
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#007AFF"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
