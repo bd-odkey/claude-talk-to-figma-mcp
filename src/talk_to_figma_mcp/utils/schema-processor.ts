@@ -106,230 +106,229 @@ function hexToRgba(hex: string): { r: number; g: number; b: number; a: number } 
   };
 }
 
-/**
- * Calculate padding values from schema padding object
- */
-function calculatePadding(padding?: AutoLayout['padding']): {
-  top: number;
-  right: number;
-  bottom: number;
-  left: number;
-} {
-  if (!padding) {
-    return { top: 0, right: 0, bottom: 0, left: 0 };
-  }
 
-  const base = padding.all || 0;
-  const horizontal = padding.horizontal !== undefined ? padding.horizontal : base;
-  const vertical = padding.vertical !== undefined ? padding.vertical : base;
-
-  return {
-    top: padding.top !== undefined ? padding.top : vertical,
-    right: padding.right !== undefined ? padding.right : horizontal,
-    bottom: padding.bottom !== undefined ? padding.bottom : vertical,
-    left: padding.left !== undefined ? padding.left : horizontal,
-  };
-}
 
 /**
- * Process a single design node and create it in Figma
+ * Main function to process a complete schema-based design with enhanced auto-layout support
  */
-async function processNode(
-  node: DesignNode,
-  parentId?: string,
-  x: number = 0,
-  y: number = 0
-): Promise<{ id: string; name: string }> {
-  let result: any;
-
-  // Extract style properties
-  const fillColor = node.style?.fill?.[0]?.color
-    ? hexToRgba(node.style.fill[0].color)
-    : undefined;
-
-  const strokeColor = node.style?.stroke?.color
-    ? hexToRgba(node.style.stroke.color)
-    : undefined;
-
-  const strokeWeight = node.style?.stroke?.width;
-
-  const dimensions = node.style?.dimensions;
-  const width = dimensions?.width || 100;
-  const height = dimensions?.height || 100;
-  const nodeX = dimensions?.x !== undefined ? dimensions.x : x;
-  const nodeY = dimensions?.y !== undefined ? dimensions.y : y;
-
-  switch (node.type) {
-    case "frame":
-    case "component":
-      result = await sendCommandToFigma("create_frame", {
-        x: nodeX,
-        y: nodeY,
-        width,
-        height,
-        name: node.name,
-        parentId,
-        fillColor,
-        strokeColor,
-        strokeWeight,
-      });
-      break;
-
-    case "text":
-      const textNode = node as TextNode;
-      result = await sendCommandToFigma("create_text", {
-        x: nodeX,
-        y: nodeY,
-        text: textNode.content,
-        name: node.name,
-        parentId,
-        fontColor: fillColor,
-      });
-      break;
-
-    case "rectangle":
-      result = await sendCommandToFigma("create_rectangle", {
-        x: nodeX,
-        y: nodeY,
-        width,
-        height,
-        name: node.name,
-        parentId,
-      });
-
-      // Apply styling after creation if needed
-      if (fillColor || strokeColor) {
-        // Note: styling will need to be applied via modification tools
-      }
-      break;
-
-    case "component-instance":
-      const instanceNode = node as ComponentInstanceNode;
-      // Component instances require special handling
-      // This would need to be implemented when component system is ready
-      throw new Error(`Component instances not yet supported: ${instanceNode.componentKey}`);
-
-    default:
-      throw new Error(`Unsupported node type: ${(node as any).type}`);
+export async function processSchemaDesign(
+  design: SchemaDesign,
+  options?: {
+    verbose?: boolean;
+    onProgress?: (message: string) => void;
   }
-
-  return result as { id: string; name: string };
-}
-
-/**
- * Process children nodes with auto-layout if enabled
- */
-async function processChildren(
-  children: DesignNode[],
-  parentId: string,
-  layout?: AutoLayout
-): Promise<Array<{ id: string; name: string }>> {
-  if (!children || children.length === 0) {
-    return [];
-  }
-
-  const results: Array<{ id: string; name: string }> = [];
-  const padding = calculatePadding(layout?.padding);
-  const spacing = layout?.spacing || 0;
-
-  let currentX = padding.left;
-  let currentY = padding.top;
-
-  for (let i = 0; i < children.length; i++) {
-    const child = children[i];
-
-    // Calculate position based on layout direction
-    let x = currentX;
-    let y = currentY;
-
-    if (child.style?.dimensions?.x !== undefined) {
-      x = child.style.dimensions.x;
-    }
-    if (child.style?.dimensions?.y !== undefined) {
-      y = child.style.dimensions.y;
-    }
-
-    const result = await processNode(child, parentId, x, y);
-    results.push(result);
-
-    // Process nested children
-    if (child.children && child.children.length > 0) {
-      const frameNode = child as FrameNode;
-      await processChildren(child.children, result.id, frameNode.layout);
-    }
-
-    // Update position for next child if auto-layout is enabled
-    if (layout?.enabled) {
-      const childWidth = child.style?.dimensions?.width || 100;
-      const childHeight = child.style?.dimensions?.height || 100;
-
-      if (layout.direction === "horizontal") {
-        currentX += childWidth + spacing;
-      } else {
-        currentY += childHeight + spacing;
-      }
-    }
-  }
-
-  return results;
-}
-
-/**
- * Main function to process a complete schema-based design
- */
-export async function processSchemaDesign(design: SchemaDesign): Promise<{
+): Promise<{
   success: boolean;
   rootFrameId: string;
   createdNodes: Array<{ id: string; name: string; type: string }>;
   message: string;
 }> {
+  const { verbose = false, onProgress } = options || {};
+  const log = (message: string) => {
+    if (verbose && onProgress) {
+      onProgress(message);
+    }
+  };
+
   try {
-    // Create the root frame based on artboard size
+    log(`🎨 Creating design: ${design.meta.name}`);
+    log(`📐 Artboard size: ${design.meta.artboardSize.width}x${design.meta.artboardSize.height}`);
+
+    // Create the root frame
     const rootFrame = await sendCommandToFigma("create_frame", {
       x: 0,
       y: 0,
       width: design.meta.artboardSize.width,
       height: design.meta.artboardSize.height,
       name: design.meta.name,
-      fillColor: { r: 1, g: 1, b: 1, a: 1 }, // Default white background
+      fillColor: design.rootFrame.style?.fill?.[0]?.color
+        ? hexToRgba(design.rootFrame.style.fill[0].color)
+        : { r: 1, g: 1, b: 1, a: 1 }
     }) as { id: string; name: string };
 
-    const createdNodes: Array<{ id: string; name: string; type: string }> = [
-      { id: rootFrame.id, name: rootFrame.name, type: "frame" }
-    ];
+    log(`✅ Created root frame: ${rootFrame.name} (ID: ${rootFrame.id})`);
 
-    // Process children of the root frame
-    if (design.rootFrame.children && design.rootFrame.children.length > 0) {
-      const frameNode = design.rootFrame as FrameNode;
-      const childResults = await processChildren(
-        design.rootFrame.children,
-        rootFrame.id,
-        frameNode.layout
-      );
-
-      // Add child nodes to results
-      childResults.forEach(child => {
-        createdNodes.push({
-          id: child.id,
-          name: child.name,
-          type: "child" // We could be more specific here
-        });
+    // Set auto-layout for root frame if specified
+    const rootFrameLayout = (design.rootFrame as any).layout;
+    if (rootFrameLayout?.enabled) {
+      await sendCommandToFigma("set_auto_layout", {
+        nodeId: rootFrame.id,
+        layoutMode: rootFrameLayout.direction === "horizontal" ? "HORIZONTAL" : "VERTICAL",
+        itemSpacing: rootFrameLayout.spacing || 0,
+        paddingTop: rootFrameLayout.padding?.top || rootFrameLayout.padding?.vertical || rootFrameLayout.padding?.all || 0,
+        paddingRight: rootFrameLayout.padding?.right || rootFrameLayout.padding?.horizontal || rootFrameLayout.padding?.all || 0,
+        paddingBottom: rootFrameLayout.padding?.bottom || rootFrameLayout.padding?.vertical || rootFrameLayout.padding?.all || 0,
+        paddingLeft: rootFrameLayout.padding?.left || rootFrameLayout.padding?.horizontal || rootFrameLayout.padding?.all || 0
       });
+      log(`🔧 Set auto-layout for root frame: ${rootFrameLayout.direction}`);
     }
+
+    const createdNodes = [{ id: rootFrame.id, name: rootFrame.name, type: "frame" }];
+    let successCount = 1;
+
+    // Process children
+    if (design.rootFrame.children && design.rootFrame.children.length > 0) {
+      log(`📦 Processing ${design.rootFrame.children.length} child elements...`);
+
+      for (let i = 0; i < design.rootFrame.children.length; i++) {
+        const child = design.rootFrame.children[i];
+        log(`  ${i + 1}/${design.rootFrame.children.length} Creating: ${child.name} (${child.type})`);
+
+        try {
+          let result: { id: string; name: string } | null = null;
+
+          if (child.type === "frame") {
+            result = await sendCommandToFigma("create_frame", {
+              x: child.style?.dimensions?.x || 0,
+              y: child.style?.dimensions?.y || 0,
+              width: child.style?.dimensions?.width || 100,
+              height: child.style?.dimensions?.height || 100,
+              name: child.name,
+              parentId: rootFrame.id,
+              fillColor: child.style?.fill?.[0]?.color ? hexToRgba(child.style.fill[0].color) : undefined,
+              strokeColor: child.style?.stroke?.color ? hexToRgba(child.style.stroke.color) : undefined,
+              strokeWeight: child.style?.stroke?.width
+            }) as { id: string; name: string };
+
+            // Set corner radius if specified
+            if (child.style?.cornerRadius) {
+              await sendCommandToFigma("set_corner_radius", {
+                nodeId: result.id,
+                radius: child.style.cornerRadius
+              });
+            }
+
+            // Set auto-layout for child frame if specified
+            if ((child as any).layout?.enabled) {
+              const layout = (child as any).layout;
+              await sendCommandToFigma("set_auto_layout", {
+                nodeId: result.id,
+                layoutMode: layout.direction === "horizontal" ? "HORIZONTAL" : "VERTICAL",
+                itemSpacing: layout.spacing || 0,
+                paddingTop: layout.padding?.top || layout.padding?.vertical || layout.padding?.all || 0,
+                paddingRight: layout.padding?.right || layout.padding?.horizontal || layout.padding?.all || 0,
+                paddingBottom: layout.padding?.bottom || layout.padding?.vertical || layout.padding?.all || 0,
+                paddingLeft: layout.padding?.left || layout.padding?.horizontal || layout.padding?.all || 0
+              });
+            }
+
+          } else if (child.type === "text") {
+            result = await sendCommandToFigma("create_text", {
+              x: child.style?.dimensions?.x || 0,
+              y: child.style?.dimensions?.y || 0,
+              text: (child as any).content || "Text",
+              name: child.name,
+              parentId: rootFrame.id,
+              fontColor: child.style?.fill?.[0]?.color ? hexToRgba(child.style.fill[0].color) : undefined
+            }) as { id: string; name: string };
+
+          } else if (child.type === "rectangle") {
+            result = await sendCommandToFigma("create_rectangle", {
+              x: child.style?.dimensions?.x || 0,
+              y: child.style?.dimensions?.y || 0,
+              width: child.style?.dimensions?.width || 100,
+              height: child.style?.dimensions?.height || 100,
+              name: child.name,
+              parentId: rootFrame.id
+            }) as { id: string; name: string };
+          }
+
+          if (result) {
+            createdNodes.push({ id: result.id, name: result.name, type: child.type });
+            successCount++;
+            log(`    ✅ Created: ${result.name}`);
+
+            // Process grandchildren for frames
+            if (child.type === "frame" && (child as any).children) {
+              log(`    📦 Processing ${(child as any).children.length} child elements...`);
+
+              for (let j = 0; j < (child as any).children.length; j++) {
+                const grandchild = (child as any).children[j];
+                log(`      ${j + 1}/${(child as any).children.length} Creating: ${grandchild.name} (${grandchild.type})`);
+
+                try {
+                  let grandResult: { id: string; name: string } | null = null;
+
+                  if (grandchild.type === "text") {
+                    grandResult = await sendCommandToFigma("create_text", {
+                      x: grandchild.style?.dimensions?.x || 0,
+                      y: grandchild.style?.dimensions?.y || 0,
+                      text: grandchild.content || "Text",
+                      name: grandchild.name,
+                      parentId: result.id,
+                      fontColor: grandchild.style?.fill?.[0]?.color ? hexToRgba(grandchild.style.fill[0].color) : undefined
+                    }) as { id: string; name: string };
+
+                  } else if (grandchild.type === "frame") {
+                    grandResult = await sendCommandToFigma("create_frame", {
+                      x: grandchild.style?.dimensions?.x || 0,
+                      y: grandchild.style?.dimensions?.y || 0,
+                      width: grandchild.style?.dimensions?.width || 100,
+                      height: grandchild.style?.dimensions?.height || 100,
+                      name: grandchild.name,
+                      parentId: result.id,
+                      fillColor: grandchild.style?.fill?.[0]?.color ? hexToRgba(grandchild.style.fill[0].color) : undefined,
+                      strokeColor: grandchild.style?.stroke?.color ? hexToRgba(grandchild.style.stroke.color) : undefined,
+                      strokeWeight: grandchild.style?.stroke?.width
+                    }) as { id: string; name: string };
+
+                    // Set corner radius for grandchild if specified
+                    if (grandchild.style?.cornerRadius) {
+                      await sendCommandToFigma("set_corner_radius", {
+                        nodeId: grandResult.id,
+                        radius: grandchild.style.cornerRadius
+                      });
+                    }
+
+                    // Set auto-layout for grandchild frame if specified
+                    if (grandchild.layout?.enabled) {
+                      await sendCommandToFigma("set_auto_layout", {
+                        nodeId: grandResult.id,
+                        layoutMode: grandchild.layout.direction === "horizontal" ? "HORIZONTAL" : "VERTICAL",
+                        itemSpacing: grandchild.layout.spacing || 0,
+                        paddingTop: grandchild.layout.padding?.top || grandchild.layout.padding?.vertical || grandchild.layout.padding?.all || 0,
+                        paddingRight: grandchild.layout.padding?.right || grandchild.layout.padding?.horizontal || grandchild.layout.padding?.all || 0,
+                        paddingBottom: grandchild.layout.padding?.bottom || grandchild.layout.padding?.vertical || grandchild.layout.padding?.all || 0,
+                        paddingLeft: grandchild.layout.padding?.left || grandchild.layout.padding?.horizontal || grandchild.layout.padding?.all || 0
+                      });
+                    }
+                  }
+
+                  if (grandResult) {
+                    createdNodes.push({ id: grandResult.id, name: grandResult.name, type: grandchild.type });
+                    successCount++;
+                    log(`        ✅ Created: ${grandResult.name}`);
+                  }
+                } catch (grandchildError) {
+                  log(`        ❌ Failed to create: ${grandchild.name}: ${grandchildError}`);
+                }
+              }
+            }
+          }
+        } catch (childError) {
+          log(`  ❌ Failed to create: ${child.name}: ${childError}`);
+        }
+      }
+    }
+
+    const message = `Successfully created design "${design.meta.name}" with ${successCount} elements`;
+    log(`🎉 ${message}`);
 
     return {
       success: true,
       rootFrameId: rootFrame.id,
       createdNodes,
-      message: `Successfully created design "${design.meta.name}" with ${createdNodes.length} elements`
+      message
     };
 
   } catch (error) {
+    const message = `Error creating design: ${error instanceof Error ? error.message : String(error)}`;
+    log(`❌ ${message}`);
     return {
       success: false,
       rootFrameId: "",
       createdNodes: [],
-      message: `Error processing design: ${error instanceof Error ? error.message : String(error)}`
+      message
     };
   }
 }

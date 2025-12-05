@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendCommandToFigma } from "../utils/websocket.js";
-import { validateSchemaDesign } from "../utils/schema-processor.js";
+import { validateSchemaDesign, processSchemaDesign } from "../utils/schema-processor.js";
 
 /**
  * Register creation tools to the MCP server
@@ -693,185 +693,11 @@ export function registerCreationTools(server: McpServer): void {
           };
         }
 
-        try {
-          // Create the root frame based on artboard size
-          const rootFrame = await sendCommandToFigma("create_frame", {
-            x: 0,
-            y: 0,
-            width: design.meta.artboardSize.width,
-            height: design.meta.artboardSize.height,
-            name: design.meta.name,
-            fillColor: design.rootFrame.style?.fill?.[0]?.color
-              ? (() => {
-                  const hex = design.rootFrame.style.fill[0].color;
-                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-                  return result ? {
-                    r: parseInt(result[1], 16) / 255,
-                    g: parseInt(result[2], 16) / 255,
-                    b: parseInt(result[3], 16) / 255,
-                    a: 1
-                  } : { r: 1, g: 1, b: 1, a: 1 };
-                })()
-              : { r: 1, g: 1, b: 1, a: 1 }
-          }) as { id: string; name: string };
+        // Process the design using the shared function
+        const result = await processSchemaDesign(design);
 
-          const createdNodes = [{ id: rootFrame.id, name: rootFrame.name, type: "frame" }];
-          let successCount = 1;
-
-          // Process children if they exist
-          if (design.rootFrame.children && design.rootFrame.children.length > 0) {
-            for (const child of design.rootFrame.children) {
-              try {
-                let result: { id: string; name: string } | null = null;
-
-                if (child.type === "frame") {
-                  result = await sendCommandToFigma("create_frame", {
-                    x: child.style?.dimensions?.x || 0,
-                    y: child.style?.dimensions?.y || 0,
-                    width: child.style?.dimensions?.width || 100,
-                    height: child.style?.dimensions?.height || 100,
-                    name: child.name,
-                    parentId: rootFrame.id,
-                    fillColor: child.style?.fill?.[0]?.color
-                      ? (() => {
-                          const hex = child.style.fill[0].color;
-                          const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-                          return result ? {
-                            r: parseInt(result[1], 16) / 255,
-                            g: parseInt(result[2], 16) / 255,
-                            b: parseInt(result[3], 16) / 255,
-                            a: 1
-                          } : undefined;
-                        })()
-                      : undefined,
-                    strokeColor: child.style?.stroke?.color
-                      ? (() => {
-                          const hex = child.style.stroke.color;
-                          const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-                          return result ? {
-                            r: parseInt(result[1], 16) / 255,
-                            g: parseInt(result[2], 16) / 255,
-                            b: parseInt(result[3], 16) / 255,
-                            a: 1
-                          } : undefined;
-                        })()
-                      : undefined,
-                    strokeWeight: child.style?.stroke?.width
-                  }) as { id: string; name: string };
-                } else if (child.type === "text") {
-                  result = await sendCommandToFigma("create_text", {
-                    x: child.style?.dimensions?.x || 0,
-                    y: child.style?.dimensions?.y || 0,
-                    text: (child as any).content || "Text",
-                    name: child.name,
-                    parentId: rootFrame.id,
-                    fontColor: child.style?.fill?.[0]?.color
-                      ? (() => {
-                          const hex = child.style.fill[0].color;
-                          const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-                          return result ? {
-                            r: parseInt(result[1], 16) / 255,
-                            g: parseInt(result[2], 16) / 255,
-                            b: parseInt(result[3], 16) / 255,
-                            a: 1
-                          } : undefined;
-                        })()
-                      : undefined
-                  }) as { id: string; name: string };
-                } else if (child.type === "rectangle") {
-                  result = await sendCommandToFigma("create_rectangle", {
-                    x: child.style?.dimensions?.x || 0,
-                    y: child.style?.dimensions?.y || 0,
-                    width: child.style?.dimensions?.width || 100,
-                    height: child.style?.dimensions?.height || 100,
-                    name: child.name,
-                    parentId: rootFrame.id
-                  }) as { id: string; name: string };
-                }
-
-                if (result) {
-                  createdNodes.push({ id: result.id, name: result.name, type: child.type });
-                  successCount++;
-
-                  // Process grandchildren for frames
-                  if (child.type === "frame" && (child as any).children) {
-                    for (const grandchild of (child as any).children) {
-                      try {
-                        let grandResult: { id: string; name: string } | null = null;
-
-                        if (grandchild.type === "text") {
-                          grandResult = await sendCommandToFigma("create_text", {
-                            x: grandchild.style?.dimensions?.x || 0,
-                            y: grandchild.style?.dimensions?.y || 0,
-                            text: grandchild.content || "Text",
-                            name: grandchild.name,
-                            parentId: result.id,
-                            fontColor: grandchild.style?.fill?.[0]?.color
-                              ? (() => {
-                                  const hex = grandchild.style.fill[0].color;
-                                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-                                  return result ? {
-                                    r: parseInt(result[1], 16) / 255,
-                                    g: parseInt(result[2], 16) / 255,
-                                    b: parseInt(result[3], 16) / 255,
-                                    a: 1
-                                  } : undefined;
-                                })()
-                              : undefined
-                          }) as { id: string; name: string };
-                        } else if (grandchild.type === "frame") {
-                          grandResult = await sendCommandToFigma("create_frame", {
-                            x: grandchild.style?.dimensions?.x || 0,
-                            y: grandchild.style?.dimensions?.y || 0,
-                            width: grandchild.style?.dimensions?.width || 100,
-                            height: grandchild.style?.dimensions?.height || 100,
-                            name: grandchild.name,
-                            parentId: result.id,
-                            fillColor: grandchild.style?.fill?.[0]?.color
-                              ? (() => {
-                                  const hex = grandchild.style.fill[0].color;
-                                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-                                  return result ? {
-                                    r: parseInt(result[1], 16) / 255,
-                                    g: parseInt(result[2], 16) / 255,
-                                    b: parseInt(result[3], 16) / 255,
-                                    a: 1
-                                  } : undefined;
-                                })()
-                              : undefined,
-                            strokeColor: grandchild.style?.stroke?.color
-                              ? (() => {
-                                  const hex = grandchild.style.stroke.color;
-                                  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-                                  return result ? {
-                                    r: parseInt(result[1], 16) / 255,
-                                    g: parseInt(result[2], 16) / 255,
-                                    b: parseInt(result[3], 16) / 255,
-                                    a: 1
-                                  } : undefined;
-                                })()
-                              : undefined,
-                            strokeWeight: grandchild.style?.stroke?.width
-                          }) as { id: string; name: string };
-                        }
-
-                        if (grandResult) {
-                          createdNodes.push({ id: grandResult.id, name: grandResult.name, type: grandchild.type });
-                          successCount++;
-                        }
-                      } catch (grandchildError) {
-                        console.warn(`Failed to create grandchild ${grandchild.name}:`, grandchildError);
-                      }
-                    }
-                  }
-                }
-              } catch (childError) {
-                console.warn(`Failed to create child ${child.name}:`, childError);
-              }
-            }
-          }
-
-          const nodesList = createdNodes
+        if (result.success) {
+          const nodesList = result.createdNodes
             .map(node => `• ${node.name} (ID: ${node.id})`)
             .join("\n");
 
@@ -879,16 +705,16 @@ export function registerCreationTools(server: McpServer): void {
             content: [
               {
                 type: "text",
-                text: `Successfully created design "${design.meta.name}" with ${successCount} elements\n\nRoot Frame ID: ${rootFrame.id}\n\nCreated Nodes:\n${nodesList}`
+                text: `${result.message}\n\nRoot Frame ID: ${result.rootFrameId}\n\nCreated Nodes:\n${nodesList}`
               }
             ]
           };
-        } catch (processingError) {
+        } else {
           return {
             content: [
               {
                 type: "text",
-                text: `Error creating design: ${processingError instanceof Error ? processingError.message : String(processingError)}`
+                text: result.message
               }
             ]
           };
