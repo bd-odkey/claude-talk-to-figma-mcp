@@ -782,7 +782,7 @@ async function getLocalComponents() {
 // }
 
 async function createComponentInstance(params) {
-  const { componentKey, nodeId, x = 0, y = 0, name, parentId } = params || {};
+  const { componentKey, nodeId, x = 0, y = 0, name, parentId, props } = params || {};
 
   // Require either nodeId or componentKey
   if (!nodeId && !componentKey) {
@@ -841,6 +841,82 @@ async function createComponentInstance(params) {
     // Set name if provided
     if (name) {
       instance.name = name;
+    }
+
+    // Apply props if provided
+    if (props && typeof props === 'object') {
+      console.log(`Applying props to instance:`, props);
+
+      // Handle component properties
+      const componentProperties = instance.componentProperties;
+      if (componentProperties) {
+        for (const [propName, propValue] of Object.entries(props)) {
+          // Check if this is a component property
+          if (componentProperties[propName]) {
+            try {
+              // Set component property
+              instance.setProperties({
+                [propName]: propValue
+              });
+              console.log(`Set component property ${propName} to ${propValue}`);
+            } catch (propError) {
+              console.warn(`Failed to set component property ${propName}:`, propError);
+
+              // Fallback: Try to find and update text nodes
+              if (propName === 'text' || propName.toLowerCase().includes('text')) {
+                const textNodes = instance.findAll(node => node.type === 'TEXT');
+                if (textNodes.length > 0) {
+                  for (const textNode of textNodes) {
+                    try {
+                      await figma.loadFontAsync(textNode.fontName);
+                      textNode.characters = String(propValue);
+                      console.log(`Updated text in text node: ${textNode.name}`);
+                    } catch (textError) {
+                      console.warn(`Failed to update text node:`, textError);
+                    }
+                  }
+                }
+              }
+            }
+          } else {
+            // If not a component property, try to find matching text nodes by name
+            console.log(`Property ${propName} is not a component property, trying text node fallback`);
+            const matchingNodes = instance.findAll(node =>
+              node.type === 'TEXT' &&
+              (node.name.toLowerCase().includes(propName.toLowerCase()) || propName === 'text')
+            );
+
+            for (const textNode of matchingNodes) {
+              try {
+                await figma.loadFontAsync(textNode.fontName);
+                textNode.characters = String(propValue);
+                console.log(`Updated text in matched node: ${textNode.name}`);
+              } catch (textError) {
+                console.warn(`Failed to update matched text node:`, textError);
+              }
+            }
+          }
+        }
+      } else {
+        // No component properties defined, try direct text update
+        console.log(`No component properties found, attempting direct text updates`);
+        for (const [propName, propValue] of Object.entries(props)) {
+          if (propName === 'text' || propName.toLowerCase().includes('text')) {
+            const textNodes = instance.findAll(node => node.type === 'TEXT');
+            if (textNodes.length > 0) {
+              for (const textNode of textNodes) {
+                try {
+                  await figma.loadFontAsync(textNode.fontName);
+                  textNode.characters = String(propValue);
+                  console.log(`Updated text in text node: ${textNode.name}`);
+                } catch (textError) {
+                  console.warn(`Failed to update text node:`, textError);
+                }
+              }
+            }
+          }
+        }
+      }
     }
 
     // Add to specified parent or current page

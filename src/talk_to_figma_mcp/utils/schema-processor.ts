@@ -241,8 +241,8 @@ export async function processSchemaDesign(
               x: child.style?.dimensions?.x || 0,
               y: child.style?.dimensions?.y || 0,
               name: child.name,
-              parentId: rootFrame.id
-              // props will be handled in a future update
+              parentId: rootFrame.id,
+              props: componentChild.props || {}
             }) as { id: string; name: string };
           }
 
@@ -312,8 +312,8 @@ export async function processSchemaDesign(
                       x: grandchild.style?.dimensions?.x || 0,
                       y: grandchild.style?.dimensions?.y || 0,
                       name: grandchild.name,
-                      parentId: result.id
-                      // props will be handled in a future update
+                      parentId: result.id,
+                      props: grandchild.props || {}
                     }) as { id: string; name: string };
                   }
 
