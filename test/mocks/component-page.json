@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "name": "コンポーネントのみで構成されたシンプルなページ",
+    "description": "Figmaのデザインシステムファイル（RAG）内のコンポーネントのみを使用したシンプルなページデザイン。",
+    "artboardSize": {
+      "width": 1280,
+      "height": 600
+    },
+    "designSystem": {
+      "colors": {
+        "primary": "#0099FF",
+        "secondary": "#25D4BD",
+        "base": "#525252",
+        "bg": "#FCFCFC",
+        "secondary-dull": "#6BA18A",
+        "primary-dull": "#6BA0B3",
+        "primary-pale": "#A6DBFF"
+      }
+    }
+  },
+  "rootFrame": {
+    "type": "frame",
+    "name": "コンポーネントのみで構成されたシンプルなページ",
+    "layout": {
+      "enabled": true,
+      "direction": "vertical",
+      "spacing": 32,
+      "padding": {
+        "top": 48,
+        "right": 24,
+        "bottom": 24,
+        "left": 24
+      },
+      "sizing": {
+        "width": "fixed",
+        "height": "hug"
+      }
+    },
+    "style": {
+      "fill": [
+        {
+          "type": "solid",
+          "color": "#FCFCFC"
+        }
+      ]
+    },
+    "children": [
+      {
+        "type": "component-instance",
+        "name": "typo-h2",
+        "nodeId": "3:37",
+        "props": 
+        {
+          "text": "新規会員登録"
+        }
+      },
+      {
+        "type": "component-instance",
+        "name": "typo-base",
+        "nodeId": "3:39",
+        "props": 
+          {
+            "text": "すでにアカウントをお持ちの方はログイン"
+          }
+      }
+    ]
+  }
+}

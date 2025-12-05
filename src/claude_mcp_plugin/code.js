@@ -782,58 +782,92 @@ async function getLocalComponents() {
 // }
 
 async function createComponentInstance(params) {
-  const { componentKey, x = 0, y = 0 } = params || {};
+  const { componentKey, nodeId, x = 0, y = 0, name, parentId } = params || {};
 
-  if (!componentKey) {
-    throw new Error("Missing componentKey parameter");
+  // Require either nodeId or componentKey
+  if (!nodeId && !componentKey) {
+    throw new Error("Missing nodeId or componentKey parameter");
   }
 
   try {
-    // Set up a manual timeout to detect long operations
-    let timeoutId;
-    const timeoutPromise = new Promise((_, reject) => {
-      timeoutId = setTimeout(() => {
-        reject(new Error("Timeout while creating component instance (10s). The component may be too complex or unavailable."));
-      }, 10000); // 10 seconds timeout
-    });
-    
-    console.log(`Starting component import for key: ${componentKey}...`);
-    
-    // Execute the import with a timeout
-    const importPromise = figma.importComponentByKeyAsync(componentKey);
-    
-    // Use Promise.race to implement the timeout
-    const component = await Promise.race([importPromise, timeoutPromise])
-      .finally(() => {
-        clearTimeout(timeoutId); // Clear the timeout to prevent memory leaks
+    let component;
+
+    // Try nodeId first (for local components)
+    if (nodeId) {
+      console.log(`Getting component by nodeId: ${nodeId}...`);
+      const node = await figma.getNodeByIdAsync(nodeId);
+
+      if (!node) {
+        throw new Error(`Component not found with ID: ${nodeId}`);
+      }
+
+      if (node.type !== "COMPONENT" && node.type !== "COMPONENT_SET") {
+        throw new Error(`Node ${nodeId} is not a component (type: ${node.type})`);
+      }
+
+      component = node;
+      console.log(`Component found locally: ${component.name}`);
+
+    } else if (componentKey) {
+      // Fallback to componentKey (for library components)
+      console.log(`Importing component by key: ${componentKey}...`);
+
+      // Set up a manual timeout to detect long operations
+      let timeoutId;
+      const timeoutPromise = new Promise((_, reject) => {
+        timeoutId = setTimeout(() => {
+          reject(new Error("Timeout while importing component (10s). The component may be too complex or unavailable."));
+        }, 10000); // 10 seconds timeout
       });
 
-    // Add progress logging
-    console.log(`Component imported successfully, creating instance...`);
-    
-    // Create instance and set properties in a separate try block to handle errors specifically from this step
-    try {
-      const instance = component.createInstance();
-      instance.x = x;
-      instance.y = y;
+      // Execute the import with a timeout
+      const importPromise = figma.importComponentByKeyAsync(componentKey);
 
-      figma.currentPage.appendChild(instance);
-      
-      console.log(`Component instance created and added to page successfully`);
+      // Use Promise.race to implement the timeout
+      component = await Promise.race([importPromise, timeoutPromise])
+        .finally(() => {
+          clearTimeout(timeoutId); // Clear the timeout to prevent memory leaks
+        });
 
-      return {
-        id: instance.id,
-        name: instance.name,
-        x: instance.x,
-        y: instance.y,
-        width: instance.width,
-        height: instance.height,
-        componentId: instance.componentId,
-      };
-    } catch (instanceError) {
-      console.error(`Error creating component instance: ${instanceError.message}`);
-      throw new Error(`Error creating component instance: ${instanceError.message}`);
+      console.log(`Component imported successfully: ${component.name}`);
     }
+
+    // Create instance and set properties
+    console.log(`Creating instance of component...`);
+    const instance = component.createInstance();
+    instance.x = x;
+    instance.y = y;
+
+    // Set name if provided
+    if (name) {
+      instance.name = name;
+    }
+
+    // Add to specified parent or current page
+    if (parentId) {
+      const parentNode = await figma.getNodeByIdAsync(parentId);
+      if (!parentNode) {
+        throw new Error(`Parent node not found with ID: ${parentId}`);
+      }
+      if (!("appendChild" in parentNode)) {
+        throw new Error(`Parent node does not support children: ${parentId}`);
+      }
+      parentNode.appendChild(instance);
+    } else {
+      figma.currentPage.appendChild(instance);
+    }
+
+    console.log(`Component instance created and added to page successfully`);
+
+    return {
+      id: instance.id,
+      name: instance.name,
+      x: instance.x,
+      y: instance.y,
+      width: instance.width,
+      height: instance.height,
+      componentId: instance.componentId,
+    };
   } catch (error) {
     console.error(`Detailed error creating component instance: ${error.message || "Unknown error"}`);
     console.error(`Stack trace: ${error.stack || "Not available"}`);

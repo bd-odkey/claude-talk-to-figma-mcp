@@ -78,7 +78,8 @@ interface ElementNode extends BaseNode {
 
 interface ComponentInstanceNode extends BaseNode {
   type: "component-instance";
-  componentKey: string;
+  componentKey?: string;  // Optional for library components
+  nodeId?: string;        // Optional for local components
   props?: Record<string, string>;
 }
 
@@ -231,6 +232,18 @@ export async function processSchemaDesign(
               name: child.name,
               parentId: rootFrame.id
             }) as { id: string; name: string };
+
+          } else if (child.type === "component-instance") {
+            const componentChild = child as ComponentInstanceNode;
+            result = await sendCommandToFigma("create_component_instance", {
+              componentKey: componentChild.componentKey,
+              nodeId: componentChild.nodeId,
+              x: child.style?.dimensions?.x || 0,
+              y: child.style?.dimensions?.y || 0,
+              name: child.name,
+              parentId: rootFrame.id
+              // props will be handled in a future update
+            }) as { id: string; name: string };
           }
 
           if (result) {
@@ -292,6 +305,16 @@ export async function processSchemaDesign(
                         paddingLeft: grandchild.layout.padding?.left || grandchild.layout.padding?.horizontal || grandchild.layout.padding?.all || 0
                       });
                     }
+                  } else if (grandchild.type === "component-instance") {
+                    grandResult = await sendCommandToFigma("create_component_instance", {
+                      componentKey: grandchild.componentKey,
+                      nodeId: grandchild.nodeId,
+                      x: grandchild.style?.dimensions?.x || 0,
+                      y: grandchild.style?.dimensions?.y || 0,
+                      name: grandchild.name,
+                      parentId: result.id
+                      // props will be handled in a future update
+                    }) as { id: string; name: string };
                   }
 
                   if (grandResult) {

@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "name": "EC新規会員登録ページ",
+    "description": "ECサービス向け新規会員登録ページ。Figmaのデザインシステムファイル（RAG）内のコンポーネントのみを使用。",
+    "artboardSize": {
+      "width": 1280,
+      "height": 600
+    },
+    "designSystem": {
+      "colors": {
+        "primary": "#0099FF",
+        "secondary": "#25D4BD",
+        "base": "#525252",
+        "bg": "#FCFCFC",
+        "secondary-dull": "#6BA18A",
+        "primary-dull": "#6BA0B3",
+        "primary-pale": "#A6DBFF"
+      }
+    }
+  },
+  "rootFrame": {
+    "type": "frame",
+    "name": "ECSignUpRootFrame",
+    "layout": {
+      "enabled": true,
+      "direction": "vertical",
+      "spacing": 32,
+      "padding": {
+        "top": 48,
+        "right": 24,
+        "bottom": 24,
+        "left": 24
+      },
+      "sizing": {
+        "width": "fixed",
+        "height": "hug"
+      }
+    },
+    "style": {
+      "fill": [
+        {
+          "type": "solid",
+          "color": "#FCFCFC"
+        }
+      ]
+    },
+    "children": [
+      {
+        "type": "component-instance",
+        "name": "typo-h2",
+        "componentKey": "3:37",
+        "children": [
+          {
+            "type": "text",
+            "name": "SignUpHeading",
+            "content": "新規会員登録"
+          }
+        ]
+      },
+      {
+        "type": "frame",
+        "name": "SignUpFormFrame",
+        "layout": {
+          "enabled": true,
+          "direction": "vertical",
+          "spacing": 20,
+          "sizing": {
+            "width": "fill",
+            "height": "hug"
+          }
+        },
+        "style": {
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#FFFFFF"
+            }
+          ],
+          "cornerRadius": 16
+        },
+        "children": [
+          {
+            "type": "component-instance",
+            "name": "comp-input-text",
+            "componentKey": "18:20",
+            "props": {
+              "label": "メールアドレス"
+            }
+          },
+          {
+            "type": "component-instance",
+            "name": "comp-input-text",
+            "componentKey": "18:20",
+            "props": {
+              "label": "パスワード（8文字以上）"
+            }
+          },
+          {
+            "type": "component-instance",
+            "name": "comp-input-text",
+            "componentKey": "18:20",
+            "props": {
+              "label": "パスワード（確認用）"
+            }
+          },
+          {
+            "type": "frame",
+            "name": "NameInputFrame",
+            "layout": {
+              "enabled": true,
+              "direction": "horizontal",
+              "spacing": 12,
+              "sizing": {
+                "width": "hug",
+                "height": "hug"
+              }
+            },
+            "children": [
+              {
+                "type": "component-instance",
+                "name": "comp-input-text",
+                "componentKey": "18:20",
+                "props": {
+                  "label": "姓"
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "comp-input-text",
+                "componentKey": "18:20",
+                "props": {
+                  "label": "名"
+                }
+              }
+            ]
+          }, 
+          {
+            "type": "component-instance",
+            "name": "comp-input-text",
+            "componentKey": "18:20",
+            "props": {
+              "label": "電話番号"
+            }
+          },
+          {
+            "type": "component-instance",
+            "name": "comp-input-text",
+            "componentKey": "18:20",
+            "props": {
+              "label": "郵便番号"
+            }
+          },
+          {
+            "type": "component-instance",
+            "name": "comp-input-text",
+            "componentKey": "18:20",
+            "props": {
+              "label": "住所"
+            }
+          },
+          {
+            "type": "component-instance",
+            "name": "typo-base",
+            "componentKey": "3:39",
+            "children": [
+              {
+                "type": "text",
+                "name": "TermsText",
+                "content": "利用規約とプライバシーポリシーに同意する"
+              }
+            ]
+          },
+          {
+            "type": "component-instance",
+            "name": "comp-button-md",
+            "componentKey": "3:21",
+            "children": [
+              {
+                "type": "text",
+                "name": "ButtonLabel",
+                "content": "登録する"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "component-instance",
+        "name": "typo-base",
+        "componentKey": "3:39",
+        "children": [
+          {
+            "type": "text",
+            "name": "LoginGuideText",
+            "content": "すでにアカウントをお持ちの方はログイン"
+          }
+        ]
+      }
+    ]
+  }
+}

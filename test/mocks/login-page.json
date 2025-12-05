@@ -92,16 +92,12 @@
         },
         "children": [
           {
-            "type": "text",
-            "name": "Welcome Title",
-            "content": "Welcome Back",
-            "style": {
-              "fill": [
-                {
-                  "type": "solid",
-                  "color": "#1D1D1F"
-                }
-              ]
+            "type": "component-instance",
+            "name": "Welcome Title Component",
+            "nodeId": "REPLACE_WITH_ACTUAL_NODE_ID",
+            "componentKey": "3:37",
+            "props": {
+              "text": "Welcome Back"
             }
           },
           {
