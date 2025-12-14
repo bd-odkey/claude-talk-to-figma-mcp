@@ -2,6 +2,7 @@ import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendCommandToFigma, joinChannel } from "../utils/websocket.js";
 import { filterFigmaNode } from "../utils/figma-helpers.js";
+import { exportFigmaToRAG } from "../utils/rag-exporter.js";
 
 /**
  * Register document-related tools to the MCP server
@@ -381,6 +382,73 @@ export function registerDocumentTools(server: McpServer): void {
             {
               type: "text",
               text: `Error exporting node as image: ${error instanceof Error ? error.message : String(error)}`,
+            },
+          ],
+        };
+      }
+    }
+  );
+
+  // Export Design System to RAG Tool
+  server.tool(
+    "export_design_system_to_rag",
+    "Export Figma components and design system to a RAG-ready JSON format for AI/LLM consumption",
+    {
+      includeRemoteComponents: z
+        .boolean()
+        .optional()
+        .describe("Include remote/library components in the export"),
+      includeUsageAnalysis: z
+        .boolean()
+        .optional()
+        .describe("Analyze and include component usage statistics"),
+    },
+    async ({ includeRemoteComponents, includeUsageAnalysis }) => {
+      try {
+        const result = await exportFigmaToRAG({
+          verbose: false,
+        });
+
+        if (result.success && result.data) {
+          // Optionally filter out remote components if not requested
+          if (!includeRemoteComponents) {
+            result.data.components.remote = undefined;
+          }
+
+          // Generate a summary for the response
+          const summary = {
+            documentName: result.data.documentName,
+            exportDate: result.data.exportDate,
+            componentCount: result.data.components.count,
+            remoteComponentCount: result.data.components.remote?.length || 0,
+            styleCount: result.data.styles.count,
+            colorTokens: Object.keys(result.data.designTokens?.colors || {}).length,
+            typographyTokens: Object.keys(result.data.designTokens?.typography || {}).length,
+            shadowTokens: Object.keys(result.data.designTokens?.shadows || {}).length,
+          };
+
+          return {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify({
+                  success: true,
+                  summary,
+                  data: result.data,
+                  message: result.message
+                }, null, 2)
+              }
+            ]
+          };
+        } else {
+          throw new Error(result.message);
+        }
+      } catch (error) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Error exporting design system: ${error instanceof Error ? error.message : String(error)}`,
             },
           ],
         };

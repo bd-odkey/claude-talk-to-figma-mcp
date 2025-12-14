@@ -746,20 +746,90 @@ async function getStyles() {
 }
 
 async function getLocalComponents() {
-  await figma.loadAllPagesAsync();
+  try {
+    console.log("Starting getLocalComponents...");
 
-  const components = figma.root.findAllWithCriteria({
-    types: ["COMPONENT"],
-  });
+    // Load pages asynchronously
+    console.log("Loading all pages...");
+    await figma.loadAllPagesAsync();
 
-  return {
-    count: components.length,
-    components: components.map((component) => ({
-      id: component.id,
-      name: component.name,
-      key: "key" in component ? component.key : null,
-    })),
-  };
+    // Find both COMPONENT and COMPONENT_SET
+    console.log("Finding components and component sets...");
+    const components = figma.root.findAllWithCriteria({
+      types: ["COMPONENT", "COMPONENT_SET"],
+    });
+
+    console.log(`Found ${components.length} components/sets`);
+
+    // Process components with basic info and properties
+    const processedComponents = [];
+
+    for (const component of components) {
+      try {
+        const componentInfo = {
+          id: component.id,
+          name: component.name,
+          type: component.type,
+          key: "key" in component ? component.key : null,
+          description: component.description || ""
+        };
+
+        // Try to get component properties safely
+        if ("componentPropertyDefinitions" in component) {
+          try {
+            const props = component.componentPropertyDefinitions;
+            if (props && typeof props === 'object') {
+              componentInfo.componentProperties = {};
+              for (const [key, prop] of Object.entries(props)) {
+                if (prop && typeof prop === 'object') {
+                  componentInfo.componentProperties[key] = {
+                    type: prop.type || 'UNKNOWN',
+                    defaultValue: prop.defaultValue !== undefined ? prop.defaultValue : null
+                  };
+                }
+              }
+            }
+          } catch (e) {
+            console.warn(`Could not extract properties for ${component.name}`);
+          }
+        }
+
+        // For COMPONENT_SET, just count variants
+        if (component.type === "COMPONENT_SET") {
+          try {
+            componentInfo.variantCount = component.children ? component.children.length : 0;
+          } catch (e) {
+            componentInfo.variantCount = 0;
+          }
+        }
+
+        processedComponents.push(componentInfo);
+      } catch (e) {
+        console.error(`Error processing component ${component.name}: ${e.message}`);
+        // Add minimal info
+        processedComponents.push({
+          id: component.id || "unknown",
+          name: component.name || "unknown",
+          type: component.type || "COMPONENT"
+        });
+      }
+    }
+
+    console.log(`Successfully processed ${processedComponents.length} components`);
+
+    return {
+      count: processedComponents.length,
+      components: processedComponents
+    };
+  } catch (error) {
+    console.error(`Error in getLocalComponents: ${error.message}`);
+    // Return empty result instead of throwing to avoid timeout
+    return {
+      count: 0,
+      components: [],
+      error: error.message
+    };
+  }
 }
 
 // async function getTeamComponents() {
@@ -2573,8 +2643,18 @@ async function getRemoteComponents() {
       components: teamComponents.map(component => ({
         key: component.key,
         name: component.name,
+        type: "REMOTE_COMPONENT", // Mark as remote component
         description: component.description || "",
-        libraryName: component.libraryName
+        libraryName: component.libraryName,
+        // Extract variant properties from the name if it's a variant
+        // Format typically: "Component Name, Property1=Value1, Property2=Value2"
+        variantProperties: component.name.includes("=")
+          ? component.name.split(", ").reduce((acc, pair) => {
+              const [key, value] = pair.split("=");
+              if (key && value) acc[key] = value;
+              return acc;
+            }, {})
+          : null
       }))
     };
   } catch (error) {

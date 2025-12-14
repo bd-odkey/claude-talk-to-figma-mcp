@@ -190,6 +190,14 @@ export function getCurrentChannel(): string | null {
 }
 
 /**
+ * Check if WebSocket is connected
+ * @returns true if connected, false otherwise
+ */
+export function isConnected(): boolean {
+  return ws !== null && ws.readyState === WebSocket.OPEN;
+}
+
+/**
  * Send a command to Figma via WebSocket.
  * @param command - The command to send
  * @param params - Additional parameters for the command
