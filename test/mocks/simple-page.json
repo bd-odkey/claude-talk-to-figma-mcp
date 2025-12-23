@@ -1,0 +1,204 @@
+{
+  "design": {
+    "meta": {
+      "name": "ログインページ",
+      "description": "シンプルなログインページ",
+      "artboardSize": {
+        "width": 480,
+        "height": 640
+      },
+      "designSystem": {
+        "colors": {
+          "background": "#F5F7FA",
+          "card": "#FFFFFF",
+          "primary": "#0066FF",
+          "text": "#1F2937",
+          "textSecondary": "#6B7280"
+        },
+        "spacing": {
+          "sm": 8,
+          "md": 16,
+          "lg": 24,
+          "xl": 32
+        }
+      }
+    },
+    "rootFrame": {
+      "type": "frame",
+      "name": "Login Page",
+      "style": {
+        "fill": [{ "type": "solid", "color": "#F5F7FA" }],
+        "dimensions": {
+          "x": 0,
+          "y": 0,
+          "width": 480,
+          "height": 640
+        }
+      },
+      "layout": {
+        "direction": "vertical",
+        "spacing": 0,
+        "padding": { "all": 0 }
+      },
+      "children": [
+        {
+          "type": "frame",
+          "name": "Header",
+          "style": {
+            "fill": [{ "type": "solid", "color": "#FFFFFF" }],
+            "dimensions": {
+              "width": 480,
+              "height": 64
+            }
+          },
+          "layout": {
+            "direction": "horizontal",
+            "spacing": 0,
+            "padding": {
+              "horizontal": 24,
+              "vertical": 16
+            }
+          },
+          "children": [
+            {
+              "type": "component-instance",
+              "name": "Logo",
+              "nodeId": "1:609"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "name": "Content",
+          "style": {
+            "fill": [{ "type": "solid", "color": "#F5F7FA" }],
+            "dimensions": {
+              "width": 480,
+              "height": 576
+            }
+          },
+          "layout": {
+            "direction": "vertical",
+            "spacing": 0,
+            "padding": {
+              "horizontal": 48,
+              "vertical": 48
+            }
+          },
+          "children": [
+            {
+              "type": "frame",
+              "name": "Login Card",
+              "style": {
+                "fill": [{ "type": "solid", "color": "#FFFFFF" }],
+                "dimensions": {
+                  "width": 384,
+                  "height": 480
+                },
+                "cornerRadius": 12
+              },
+              "layout": {
+                "direction": "vertical",
+                "spacing": 24,
+                "padding": { "all": 32 }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "name": "Title",
+                  "content": "ログイン",
+                  "style": {
+                    "dimensions": { "x": 0, "y": 0 }
+                  }
+                },
+                {
+                  "type": "text",
+                  "name": "Subtitle",
+                  "content": "アカウント情報を入力してください",
+                  "style": {
+                    "dimensions": { "x": 0, "y": 0 }
+                  }
+                },
+                {
+                  "type": "component-instance",
+                  "name": "Email Input",
+                  "nodeId": "8:134"
+                },
+                {
+                  "type": "component-instance",
+                  "name": "Password Input",
+                  "nodeId": "8:134"
+                },
+                {
+                  "type": "frame",
+                  "name": "Options Row",
+                  "style": {
+                    "dimensions": {
+                      "width": 320,
+                      "height": 32
+                    }
+                  },
+                  "layout": {
+                    "direction": "horizontal",
+                    "spacing": 8,
+                    "padding": { "all": 0 }
+                  },
+                  "children": [
+                    {
+                      "type": "component-instance",
+                      "name": "Remember Toggle",
+                      "nodeId": "11:2119"
+                    },
+                    {
+                      "type": "text",
+                      "name": "Remember Label",
+                      "content": "ログイン状態を保持",
+                      "style": {
+                        "dimensions": { "x": 0, "y": 0 }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "component-instance",
+                  "name": "Login Button",
+                  "nodeId": "11:1736"
+                },
+                {
+                  "type": "frame",
+                  "name": "Divider",
+                  "style": {
+                    "dimensions": {
+                      "width": 320,
+                      "height": 24
+                    }
+                  },
+                  "layout": {
+                    "direction": "horizontal",
+                    "spacing": 12,
+                    "padding": { "vertical": 8 }
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "name": "Or Text",
+                      "content": "または",
+                      "style": {
+                        "dimensions": { "x": 0, "y": 0 }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "component-instance",
+                  "name": "Register Button",
+                  "nodeId": "11:1816"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

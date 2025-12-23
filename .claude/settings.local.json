@@ -10,7 +10,9 @@
       "Bash(curl:*)",
       "Bash(bun build:*)",
       "Bash(cat:*)",
-      "Bash(echo:*)"
+      "Bash(echo:*)",
+      "Bash(command:*)",
+      "Bash(/Users/odkey/.bun/bin/bun run build)"
     ],
     "deny": [],
     "ask": []

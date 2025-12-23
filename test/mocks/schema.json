@@ -139,7 +139,7 @@
           }
         }
       },
-      "required": ["enabled", "direction"]
+      "required": ["direction"]
     },
     "nodeStyle": {
       "type": "object",
@@ -242,7 +242,7 @@
     },
     "componentInstanceNode": {
       "type": "object",
-      "description": "Component instance node with optional text overrides",
+      "description": "Component instance node with optional text overrides. Either componentKey (for library components) or nodeId (for local components) must be provided.",
       "properties": {
         "type": {
           "type": "string",
@@ -254,7 +254,11 @@
         },
         "componentKey": {
           "type": "string",
-          "description": "Component key to create instance from (must exist in Figma file)"
+          "description": "Component key for library components"
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "Node ID for local components"
         },
         "style": {
           "$ref": "#/definitions/nodeStyle"
@@ -276,7 +280,15 @@
           }
         }
       },
-      "required": ["type", "name", "componentKey"]
+      "required": ["type", "name"],
+      "oneOf": [
+        {
+          "required": ["componentKey"]
+        },
+        {
+          "required": ["nodeId"]
+        }
+      ]
     }
   }
 }
