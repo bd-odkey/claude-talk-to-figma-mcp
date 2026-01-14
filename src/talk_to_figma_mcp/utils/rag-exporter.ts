@@ -6,6 +6,48 @@ import { sendCommandToFigma } from "./websocket.js";
  */
 
 // Types for the exported data
+export interface ComponentNodeDefinition {
+  id: string;
+  name: string;
+  type: string;
+  characters?: string;
+  fills?: Array<Record<string, unknown>>;
+  strokes?: Array<Record<string, unknown>>;
+  componentProperties?: Record<string, unknown>;
+  componentPropertyReferences?: Record<string, unknown>;
+  componentPropertyDefinitions?: Record<string, unknown>;
+  variantProperties?: Record<string, unknown>;
+  defaultVariant?: string;
+  children?: ComponentNodeDefinition[];
+}
+
+export interface ComponentPropertyInfo {
+  nodeId: string;
+  name: string;
+  path: string[];
+  properties: Record<string, unknown>;
+}
+
+export interface ComponentTextNodeInfo {
+  nodeId: string;
+  name: string;
+  path: string[];
+  characters: string;
+}
+
+export interface ComponentFillLayerInfo {
+  nodeId: string;
+  name: string;
+  path: string[];
+  fills: Array<Record<string, unknown>>;
+}
+
+export interface ComponentEditableMetadata {
+  properties: ComponentPropertyInfo[];
+  textNodes: ComponentTextNodeInfo[];
+  fillLayers: ComponentFillLayerInfo[];
+}
+
 export interface ComponentInfo {
   id: string;
   name: string;
@@ -24,6 +66,8 @@ export interface ComponentInfo {
   libraryName?: string;  // For remote components
   childrenCount?: number;
   tags?: string[];
+  structure?: ComponentNodeDefinition | null;
+  editable?: ComponentEditableMetadata;
 }
 
 export interface StyleInfo {

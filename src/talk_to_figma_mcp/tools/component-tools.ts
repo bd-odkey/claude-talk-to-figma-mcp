@@ -13,16 +13,24 @@ export function registerComponentTools(server: McpServer): void {
     "create_component_instance",
     "Create an instance of a component in Figma",
     {
-      componentKey: z.string().describe("Key of the component to instantiate"),
+      componentKey: z.string().optional().describe("Key of the component to instantiate (for library components)"),
+      nodeId: z.string().optional().describe("Node ID of the component to instantiate (for local components)"),
       x: z.number().describe("X position"),
       y: z.number().describe("Y position"),
+      name: z.string().optional().describe("Optional name for the instance"),
+      parentId: z.string().optional().describe("Optional parent node ID to append the instance to"),
+      props: z.record(z.any()).optional().describe("Properties to set on the component instance"),
     },
-    async ({ componentKey, x, y }) => {
+    async ({ componentKey, nodeId, x, y, name, parentId, props }) => {
       try {
         const result = await sendCommandToFigma("create_component_instance", {
           componentKey,
+          nodeId,
           x,
           y,
+          name,
+          parentId,
+          props,
         });
         const typedResult = result as any;
         return {

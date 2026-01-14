@@ -108,6 +108,42 @@ export function filterFigmaNode(node: any) {
       .filter((child: any) => child !== null); // Remove null children (VECTOR nodes)
   }
 
+  if (node.componentProperties) {
+    filtered.componentProperties = node.componentProperties;
+  }
+
+  if (node.componentPropertyReferences) {
+    filtered.componentPropertyReferences = node.componentPropertyReferences;
+  }
+
+  if (node.componentPropertyDefinitions) {
+    filtered.componentPropertyDefinitions = node.componentPropertyDefinitions;
+  }
+
+  if (node.variantProperties) {
+    filtered.variantProperties = node.variantProperties;
+  }
+
+  if (node.defaultVariant) {
+    filtered.defaultVariant = node.defaultVariant;
+  }
+
+  if (node.primaryAxisSizingMode) {
+    filtered.primaryAxisSizingMode = node.primaryAxisSizingMode;
+  }
+
+  if (node.counterAxisSizingMode) {
+    filtered.counterAxisSizingMode = node.counterAxisSizingMode;
+  }
+
+  if (node.layoutGrow !== undefined) {
+    filtered.layoutGrow = node.layoutGrow;
+  }
+
+  if (node.layoutAlign) {
+    filtered.layoutAlign = node.layoutAlign;
+  }
+
   return filtered;
 }
 

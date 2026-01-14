@@ -1,0 +1,695 @@
+{
+  "meta": {
+    "name": "マイエージェント_TOP",
+    "version": "1.0",
+    "description": "マイエージェントのトップページデザイン - vvxrb7nfから完全再現",
+    "artboardSize": {
+      "width": 1400,
+      "height": 1056
+    },
+    "designSystem": {
+      "colors": {
+        "primary": "#072b4a",
+        "white": "#ffffff",
+        "background": "#f6f8f9",
+        "gray100": "#f6f8f9",
+        "gray200": "#eaeff1",
+        "gray300": "#d1dbe1",
+        "gray400": "#d4dde2",
+        "gray500": "#506a79",
+        "gray900": "#22272c",
+        "blue50": "#f0f8ff",
+        "blue100": "#e0f0fe",
+        "blue700": "#064f86",
+        "red500": "#e42338"
+      },
+      "spacing": {
+        "xs": 4,
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "xxl": 40
+      },
+      "typography": {
+        "fontFamily": "Noto Sans",
+        "heading1": {
+          "fontSize": 24,
+          "fontWeight": 700,
+          "lineHeight": 32
+        },
+        "heading2": {
+          "fontSize": 15,
+          "fontWeight": 700,
+          "lineHeight": 24
+        },
+        "body": {
+          "fontSize": 14,
+          "fontWeight": 400,
+          "lineHeight": 20
+        },
+        "caption": {
+          "fontSize": 12,
+          "fontWeight": 400,
+          "lineHeight": 16
+        }
+      }
+    }
+  },
+  "rootFrame": {
+    "type": "frame",
+    "name": "マイエージェント_TOP",
+    "style": {
+      "dimensions": {
+        "width": 1400,
+        "height": 1056,
+        "x": 0,
+        "y": 0
+      },
+      "fill": [
+        {
+          "type": "solid",
+          "color": "#ffffff"
+        }
+      ]
+    },
+    "layout": {
+      "direction": "horizontal",
+      "enabled": false
+    },
+    "children": [
+      {
+        "type": "component-instance",
+        "name": "GlobalMenu(Core)",
+        "nodeId": "122:666",
+        "style": {
+          "dimensions": {
+            "width": 240,
+            "height": 1056,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "type": "frame",
+        "name": "Contents",
+        "style": {
+          "dimensions": {
+            "width": 1160,
+            "height": 1056,
+            "x": 240,
+            "y": 0
+          },
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#ffffff"
+            }
+          ]
+        },
+        "layout": {
+          "direction": "vertical",
+          "enabled": false
+        },
+        "children": [
+          {
+            "type": "component-instance",
+            "name": "PageHeader",
+            "nodeId": "32:2044",
+            "style": {
+              "dimensions": {
+                "width": 1160,
+                "height": 108,
+                "x": 0,
+                "y": 24
+              }
+            }
+          },
+          {
+            "type": "frame",
+            "name": "Frame 625565",
+            "style": {
+              "dimensions": {
+                "width": 1160,
+                "height": 900,
+                "x": 0,
+                "y": 132
+              },
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#f6f8f9"
+                }
+              ]
+            },
+            "layout": {
+              "direction": "vertical",
+              "enabled": true,
+              "spacing": 24,
+              "padding": {
+                "top": 24,
+                "right": 24,
+                "bottom": 24,
+                "left": 24
+              }
+            },
+            "children": [
+              {
+                "type": "frame",
+                "name": "SearchAndFilterArea",
+                "style": {
+                  "dimensions": {
+                    "width": 1112,
+                    "height": 40
+                  }
+                },
+                "layout": {
+                  "direction": "horizontal",
+                  "enabled": true,
+                  "spacing": 16
+                },
+                "children": [
+                  {
+                    "type": "component-instance",
+                    "name": "Search",
+                    "nodeId": "2404:15048",
+                    "style": {
+                      "dimensions": {
+                        "width": 320,
+                        "height": 40
+                      }
+                    }
+                  },
+                  {
+                    "type": "frame",
+                    "name": "FilterControls",
+                    "layout": {
+                      "direction": "horizontal",
+                      "enabled": true,
+                      "spacing": 8
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "Select_作成者",
+                        "nodeId": "2404:15048"
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "Select_公開範囲",
+                        "nodeId": "2404:15048"
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "Checkbox_お気に入り",
+                        "nodeId": "3807:74449"
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "Select_並び順",
+                        "nodeId": "2404:15048"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "frame",
+                "name": "AgentCardsContainer",
+                "style": {
+                  "dimensions": {
+                    "width": 1112
+                  }
+                },
+                "layout": {
+                  "direction": "vertical",
+                  "enabled": true,
+                  "spacing": 40
+                },
+                "children": [
+                  {
+                    "type": "frame",
+                    "name": "CardGrid_1",
+                    "layout": {
+                      "direction": "horizontal",
+                      "enabled": true,
+                      "spacing": 16,
+                      "wrap": true
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard_1",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard_2",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard_3",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard_4",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "Section_1",
+                    "layout": {
+                      "direction": "vertical",
+                      "enabled": true,
+                      "spacing": 16
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "Title(もっと見る)",
+                        "nodeId": "32:2089"
+                      },
+                      {
+                        "type": "frame",
+                        "name": "CardGrid",
+                        "layout": {
+                          "direction": "horizontal",
+                          "enabled": true,
+                          "spacing": 16,
+                          "wrap": true
+                        },
+                        "children": [
+                          {
+                            "type": "component-instance",
+                            "name": "AgentCard",
+                            "nodeId": "35:8965",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 282
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "CardGrid_2",
+                    "layout": {
+                      "direction": "horizontal",
+                      "enabled": true,
+                      "spacing": 16,
+                      "wrap": true
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "CardGrid_3",
+                    "layout": {
+                      "direction": "horizontal",
+                      "enabled": true,
+                      "spacing": 16,
+                      "wrap": true
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "AgentCard",
+                        "nodeId": "35:8965",
+                        "style": {
+                          "dimensions": {
+                            "width": 266,
+                            "height": 282
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "Section_2",
+                    "layout": {
+                      "direction": "vertical",
+                      "enabled": true,
+                      "spacing": 16
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "Title(もっと見る)",
+                        "nodeId": "32:2089"
+                      },
+                      {
+                        "type": "frame",
+                        "name": "CardGrid",
+                        "layout": {
+                          "direction": "horizontal",
+                          "enabled": true,
+                          "spacing": 16,
+                          "wrap": true
+                        },
+                        "children": [
+                          {
+                            "type": "component-instance",
+                            "name": "AgentCard",
+                            "nodeId": "35:8965",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 282
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "Section_3",
+                    "layout": {
+                      "direction": "vertical",
+                      "enabled": true,
+                      "spacing": 16
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "Title(もっと見る)",
+                        "nodeId": "32:2089"
+                      },
+                      {
+                        "type": "frame",
+                        "name": "CardGrid",
+                        "layout": {
+                          "direction": "horizontal",
+                          "enabled": true,
+                          "spacing": 16,
+                          "wrap": true
+                        },
+                        "children": [
+                          {
+                            "type": "component-instance",
+                            "name": "AgentCard",
+                            "nodeId": "35:8965",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 282
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "Section_4",
+                    "layout": {
+                      "direction": "vertical",
+                      "enabled": true,
+                      "spacing": 16
+                    },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "Title(もっと見る)",
+                        "nodeId": "32:2089"
+                      },
+                      {
+                        "type": "frame",
+                        "name": "CardGrid",
+                        "layout": {
+                          "direction": "horizontal",
+                          "enabled": true,
+                          "spacing": 16,
+                          "wrap": true
+                        },
+                        "children": [
+                          {
+                            "type": "component-instance",
+                            "name": "AgentCard",
+                            "nodeId": "35:8965",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 282
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          },
+                          {
+                            "type": "component-instance",
+                            "name": "AgentPanel",
+                            "nodeId": "11:1712",
+                            "style": {
+                              "dimensions": {
+                                "width": 266,
+                                "height": 58
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

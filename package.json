@@ -21,6 +21,7 @@
     "socket": "bun run dist/socket.js",
     "cli": "bun run src/cli.ts",
     "export-rag": "bun run src/export-figma-rag.ts",
+    "fetch-components": "bun run scripts/fetch-figma-components.ts",
     "setup": "./scripts/setup.sh",
     "build": "tsup && chmod +x dist/talk_to_figma_mcp/server.js dist/socket.js",
     "build:win": "tsup",

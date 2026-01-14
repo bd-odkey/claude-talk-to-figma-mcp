@@ -704,6 +704,17 @@ export function registerCreationTools(server: McpServer): void {
                 nodeId: z.string().optional().describe("Node ID for local components"),
                 componentKey: z.string().optional().describe("Component key for library components"),
                 props: z.record(z.any()).optional().describe("Properties to set on the component instance"),
+                overrides: z.object({
+                  properties: z.record(
+                    z.union([z.string(), z.number(), z.boolean()])
+                  ).optional().describe("Component property overrides keyed by property name"),
+                  texts: z.array(
+                    z.object({
+                      path: z.array(z.string()).min(1).describe("Component node path from metadata (e.g., editable.textNodes)"),
+                      value: z.string().describe("Replacement text content")
+                    })
+                  ).optional().describe("List of text overrides resolved by node path")
+                }).optional().describe("Overrides applied after instantiating the component"),
                 style: z.any().optional()
               })
             ])

@@ -1,0 +1,671 @@
+{
+  "meta": {
+    "name": "Cost Automation Agents",
+    "version": "1.1",
+    "description": "Grid dashboard of AI agents used to automate project cost workflows",
+    "artboardSize": {
+      "width": 1440,
+      "height": 1024
+    },
+    "designSystem": {
+      "colors": {
+        "surface": "#ffffff",
+        "background": "#f5f7fa",
+        "accent": "#0043ce",
+        "textPrimary": "#1f2a37",
+        "textSecondary": "#4b5563",
+        "border": "#e2e8f0"
+      },
+      "spacing": {
+        "xs": 4,
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32
+      }
+    }
+  },
+  "rootFrame": {
+    "type": "frame",
+    "name": "Cost Automation Agents",
+    "style": {
+      "fill": [
+        {
+          "type": "solid",
+          "color": "#f5f7fa"
+        }
+      ],
+      "dimensions": {
+        "width": 1440,
+        "height": 1024,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "layout": {
+      "enabled": true,
+      "direction": "horizontal",
+      "spacing": 0,
+      "padding": {
+        "all": 0
+      }
+    },
+    "children": [
+      {
+        "type": "component-instance",
+        "name": "GlobalMenu(Core)",
+        "style": {
+          "dimensions": {
+            "width": 240,
+            "height": 1024
+          }
+        },
+        "nodeId": "35:6765",
+        "overrides": {
+          "properties": {
+            "Type": "DarkBlue",
+            "status": "open"
+          }
+        }
+      },
+      {
+        "type": "frame",
+        "name": "MainColumn",
+        "style": {
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#ffffff"
+            }
+          ],
+          "dimensions": {
+            "width": 1200
+          }
+        },
+        "layout": {
+          "enabled": true,
+          "direction": "vertical",
+          "spacing": 24,
+          "padding": {
+            "top": 32,
+            "right": 32,
+            "bottom": 32,
+            "left": 32
+          }
+        },
+        "children": [
+          {
+            "type": "component-instance",
+            "name": "PageHeader",
+            "style": {
+              "dimensions": {
+                "width": 1136,
+                "height": 120
+              }
+            },
+            "nodeId": "32:2044",
+            "overrides": {
+              "texts": [
+                {
+                  "path": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "value": "Cost Automation Hub"
+                },
+                {
+                  "path": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1
+                  ],
+                  "value": "(6 bots)"
+                },
+                {
+                  "path": [
+                    1,
+                    0
+                  ],
+                  "value": "コスト管理エージェントの稼働・学習状況を俯瞰"
+                }
+              ]
+            }
+          },
+          {
+            "type": "frame",
+            "name": "FiltersSection",
+            "layout": {
+              "enabled": true,
+              "direction": "vertical",
+              "spacing": 12
+            },
+            "children": [
+              {
+                "type": "frame",
+                "name": "FiltersRow1",
+                "layout": {
+                  "enabled": true,
+                  "direction": "horizontal",
+                  "spacing": 12
+                },
+                "children": [
+                  {
+                    "type": "component-instance",
+                    "name": "SearchInput",
+                    "style": {
+                      "dimensions": {
+                        "width": 320,
+                        "height": 56
+                      }
+                    },
+                    "nodeId": "8:123",
+                    "overrides": {
+                      "texts": [
+                        {
+                          "path": [
+                            0,
+                            0
+                          ],
+                          "value": "検索キーワード"
+                        },
+                        {
+                          "path": [
+                            1,
+                            1
+                          ],
+                          "value": "エージェント名・機能など"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "component-instance",
+                    "name": "WorkflowFilter",
+                    "style": {
+                      "dimensions": {
+                        "width": 200,
+                        "height": 56
+                      }
+                    },
+                    "nodeId": "8:118",
+                    "overrides": {
+                      "texts": [
+                        {
+                          "path": [
+                            "WorkflowFilter",
+                            "Label",
+                            "調整メンバー（NTTD内）"
+                          ],
+                          "value": "ワークフロー"
+                        },
+                        {
+                          "path": [
+                            "WorkflowFilter",
+                            "BuildItem/Input",
+                            "Select Input Label"
+                          ],
+                          "value": "例: 予算統制"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "frame",
+                "name": "FiltersRow2",
+                "layout": {
+                  "enabled": true,
+                  "direction": "horizontal",
+                  "spacing": 12
+                },
+                "children": [
+                  {
+                    "type": "component-instance",
+                    "name": "StatusFilter",
+                    "style": {
+                      "dimensions": {
+                        "width": 200,
+                        "height": 56
+                      }
+                    },
+                    "nodeId": "8:118",
+                    "overrides": {
+                      "texts": [
+                        {
+                          "path": [
+                            0,
+                            0
+                          ],
+                          "value": "稼働状況"
+                        },
+                        {
+                          "path": [
+                            1,
+                            1
+                          ],
+                          "value": "Active / Monitoring"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "component-instance",
+                    "name": "CreateAgentCTA",
+                    "style": {
+                      "dimensions": {
+                        "width": 180,
+                        "height": 56
+                      }
+                    },
+                    "nodeId": "8:48",
+                    "overrides": {
+                      "texts": [
+                        {
+                          "path": [
+                            1
+                          ],
+                          "value": "新規エージェント"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "frame",
+            "name": "SectionHeader",
+            "layout": {
+              "enabled": true,
+              "direction": "vertical",
+              "spacing": 6
+            },
+            "children": [
+              {
+                "type": "text",
+                "name": "SectionTitle",
+                "content": "AIエージェント一覧",
+                "style": {
+                  "dimensions": {
+                    "width": 640,
+                    "height": 34
+                  },
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#1f2a37"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "name": "SectionDescription",
+                "content": "プロジェクトのコスト健全性を維持する主要ボットを一覧表示",
+                "style": {
+                  "dimensions": {
+                    "width": 900,
+                    "height": 26
+                  },
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#4b5563"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "frame",
+            "name": "SummaryRow",
+            "layout": {
+              "enabled": true,
+              "direction": "horizontal",
+              "spacing": 16
+            },
+            "children": [
+              {
+                "type": "component-instance",
+                "name": "AgentPanel-Monitoring",
+                "style": {
+                  "dimensions": {
+                    "width": 266,
+                    "height": 58
+                  }
+                },
+                "nodeId": "11:1712",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        0,
+                        1,
+                        0,
+                        0
+                      ],
+                      "value": "監視中エージェント"
+                    },
+                    {
+                      "path": [
+                        0,
+                        1,
+                        1
+                      ],
+                      "value": "8 Bots"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "AgentPanel-Learning",
+                "style": {
+                  "dimensions": {
+                    "width": 266,
+                    "height": 58
+                  }
+                },
+                "nodeId": "11:1712",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        0,
+                        1,
+                        0,
+                        0
+                      ],
+                      "value": "学習/検証中"
+                    },
+                    {
+                      "path": [
+                        0,
+                        1,
+                        1
+                      ],
+                      "value": "3 Bots"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "AgentPanel-Alerts",
+                "style": {
+                  "dimensions": {
+                    "width": 266,
+                    "height": 58
+                  }
+                },
+                "nodeId": "11:1712",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        0,
+                        1,
+                        0,
+                        0
+                      ],
+                      "value": "コストアラート"
+                    },
+                    {
+                      "path": [
+                        0,
+                        1,
+                        1
+                      ],
+                      "value": "12 件"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "frame",
+            "name": "AgentGrid",
+            "layout": {
+              "enabled": true,
+              "direction": "horizontal",
+              "wrap": true,
+              "spacing": 16,
+              "padding": {
+                "top": 16,
+                "right": 16,
+                "bottom": 16,
+                "left": 16
+              }
+            },
+            "style": {
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#f5f7fa"
+                }
+              ],
+              "dimensions": {
+                "width": 1136
+              }
+            },
+            "children": [
+              {
+                "type": "component-instance",
+                "name": "AgentCard-CostPredictor",
+                "style": {
+                  "dimensions": {
+                    "width": 352,
+                    "height": 280
+                  }
+                },
+                "nodeId": "35:8946",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "Frame 625349",
+                        "通常チャット"
+                      ],
+                      "value": "Cost Predictor"
+                    },
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "LITRON COREの標準チャット機能。質問応答や壁打ちに最適です"
+                      ],
+                      "value": "進捗偏差を学習し、コストリスクを先読み"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "AgentCard-InvoiceGuardian",
+                "style": {
+                  "dimensions": {
+                    "width": 352,
+                    "height": 280
+                  }
+                },
+                "nodeId": "35:8946",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "Frame 625349",
+                        "通常チャット"
+                      ],
+                      "value": "Invoice Guardian"
+                    },
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "LITRON COREの標準チャット機能。質問応答や壁打ちに最適です"
+                      ],
+                      "value": "請求照合と異常金額検知を自動化"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "AgentCard-ProcureFlow",
+                "style": {
+                  "dimensions": {
+                    "width": 352,
+                    "height": 280
+                  }
+                },
+                "nodeId": "35:8946",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "Frame 625349",
+                        "通常チャット"
+                      ],
+                      "value": "Procure Flow"
+                    },
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "LITRON COREの標準チャット機能。質問応答や壁打ちに最適です"
+                      ],
+                      "value": "仕入れ計画と承認フローを連携"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "AgentCard-BudgetBalancer",
+                "style": {
+                  "dimensions": {
+                    "width": 352,
+                    "height": 280
+                  }
+                },
+                "nodeId": "35:8946",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "Frame 625349",
+                        "通常チャット"
+                      ],
+                      "value": "Budget Balancer"
+                    },
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "LITRON COREの標準チャット機能。質問応答や壁打ちに最適です"
+                      ],
+                      "value": "フェーズ別の消化率をリアルタイム監視"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "AgentCard-VendorSync",
+                "style": {
+                  "dimensions": {
+                    "width": 352,
+                    "height": 280
+                  }
+                },
+                "nodeId": "35:8946",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "Frame 625349",
+                        "通常チャット"
+                      ],
+                      "value": "Vendor Sync"
+                    },
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "LITRON COREの標準チャット機能。質問応答や壁打ちに最適です"
+                      ],
+                      "value": "協力会社コストと契約単価を自動調整"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "component-instance",
+                "name": "AgentCard-ScenarioLab",
+                "style": {
+                  "dimensions": {
+                    "width": 352,
+                    "height": 280
+                  }
+                },
+                "nodeId": "35:8946",
+                "overrides": {
+                  "texts": [
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "Frame 625349",
+                        "通常チャット"
+                      ],
+                      "value": "Scenario Lab"
+                    },
+                    {
+                      "path": [
+                        "AgentCard",
+                        "プロパティ1=デフォルト",
+                        "Frame 625362",
+                        "LITRON COREの標準チャット機能。質問応答や壁打ちに最適です"
+                      ],
+                      "value": "複数シナリオの原価計画を自動生成"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

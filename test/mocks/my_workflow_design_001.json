@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "name": "マイワークフロー_TOP",
+    "description": "マイワークフローページ - ワークフロー一覧表示",
+    "artboardSize": {
+      "width": 1400,
+      "height": 1056
+    },
+    "designSystem": {
+      "colors": {
+        "primary": "#006cb9",
+        "primaryDark": "#072b4a",
+        "secondary": "#099bb1",
+        "background": "#ffffff",
+        "backgroundGray": "#f6f8f9",
+        "textPrimary": "#22272c",
+        "textSecondary": "#506a79",
+        "textMuted": "#849fac",
+        "border": "#d1dbe1",
+        "tagBlue": "#e0f0fe",
+        "tagBlueText": "#064f86",
+        "tagOrange": "#fff7ee",
+        "tagOrangeText": "#ac4b01"
+      },
+      "spacing": {
+        "xs": 4,
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32
+      },
+      "typography": {
+        "h1": { "fontSize": 24, "fontWeight": 700, "lineHeight": 36 },
+        "h2": { "fontSize": 15, "fontWeight": 700, "lineHeight": 24 },
+        "body": { "fontSize": 15, "fontWeight": 400, "lineHeight": 24 },
+        "small": { "fontSize": 14, "fontWeight": 400, "lineHeight": 20 },
+        "caption": { "fontSize": 12, "fontWeight": 400, "lineHeight": 16 }
+      }
+    }
+  },
+  "rootFrame": {
+    "type": "frame",
+    "name": "マイワークフロー_TOP",
+    "style": {
+      "dimensions": { "x": 0, "y": 0, "width": 1400, "height": 1056 },
+      "fill": [{ "type": "solid", "color": "#ffffff" }]
+    },
+    "layout": {
+      "direction": "horizontal",
+      "spacing": 0
+    },
+    "children": [
+      {
+        "type": "component-instance",
+        "name": "GlobalMenu",
+        "nodeId": "11:1507",
+        "style": {
+          "dimensions": { "width": 240, "height": 1056 }
+        }
+      },
+      {
+        "type": "frame",
+        "name": "Contents",
+        "style": {
+          "dimensions": { "width": 1160, "height": 1056 },
+          "fill": [{ "type": "solid", "color": "#ffffff" }]
+        },
+        "layout": {
+          "direction": "vertical",
+          "spacing": 0,
+          "padding": { "top": 24, "bottom": 24 }
+        },
+        "children": [
+          {
+            "type": "frame",
+            "name": "PageHeader",
+            "style": {
+              "dimensions": { "width": 1160, "height": 108 },
+              "fill": [{ "type": "solid", "color": "#ffffff" }]
+            },
+            "layout": {
+              "direction": "vertical",
+              "spacing": 4,
+              "padding": { "horizontal": 24 }
+            },
+            "children": [
+              {
+                "type": "frame",
+                "name": "HeaderTop",
+                "style": { "dimensions": { "width": 1112, "height": 40 } },
+                "layout": {
+                  "direction": "horizontal",
+                  "spacing": 8
+                },
+                "children": [
+                  {
+                    "type": "frame",
+                    "name": "TitleArea",
+                    "layout": { "direction": "horizontal", "spacing": 8 },
+                    "children": [
+                      {
+                        "type": "text",
+                        "name": "PageTitle",
+                        "content": "マイワークフロー",
+                        "style": {
+                          "fill": [{ "type": "solid", "color": "#072b4a" }]
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "name": "Count",
+                        "content": "(12)",
+                        "style": {
+                          "fill": [{ "type": "solid", "color": "#506a79" }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "name": "Description",
+                "content": "作成したワークフローが表示されています。ワークフローを編集・実行できます。",
+                "style": {
+                  "fill": [{ "type": "solid", "color": "#506a79" }]
+                }
+              }
+            ]
+          },
+          {
+            "type": "frame",
+            "name": "ContentArea",
+            "style": {
+              "dimensions": { "width": 1160, "height": 900 }
+            },
+            "layout": {
+              "direction": "vertical",
+              "spacing": 24,
+              "padding": { "horizontal": 24 }
+            },
+            "children": [
+              {
+                "type": "frame",
+                "name": "SearchAndFilter",
+                "style": { "dimensions": { "width": 1112, "height": 40 } },
+                "layout": { "direction": "horizontal", "spacing": 16 },
+                "children": [
+                  {
+                    "type": "component-instance",
+                    "name": "SearchBar",
+                    "nodeId": "8:173",
+                    "style": { "dimensions": { "width": 936, "height": 40 } }
+                  },
+                  {
+                    "type": "component-instance",
+                    "name": "CategoryFilter",
+                    "nodeId": "8:303",
+                    "style": { "dimensions": { "width": 160, "height": 40 } }
+                  }
+                ]
+              },
+              {
+                "type": "frame",
+                "name": "FilterRow",
+                "style": { "dimensions": { "width": 1112, "height": 32 } },
+                "layout": { "direction": "horizontal", "spacing": 8 },
+                "children": [
+                  {
+                    "type": "component-instance",
+                    "name": "CreatorFilter",
+                    "nodeId": "8:303",
+                    "style": { "dimensions": { "width": 145, "height": 32 } }
+                  },
+                  {
+                    "type": "component-instance",
+                    "name": "StatusFilter",
+                    "nodeId": "8:303",
+                    "style": { "dimensions": { "width": 160, "height": 32 } }
+                  },
+                  {
+                    "type": "component-instance",
+                    "name": "SortFilter",
+                    "nodeId": "8:303",
+                    "style": { "dimensions": { "width": 160, "height": 32 } }
+                  }
+                ]
+              },
+              {
+                "type": "frame",
+                "name": "WorkflowCardGrid",
+                "style": { "dimensions": { "width": 1112, "height": 740 } },
+                "layout": {
+                  "direction": "vertical",
+                  "spacing": 16
+                },
+                "children": [
+                  {
+                    "type": "frame",
+                    "name": "CardRow1",
+                    "layout": { "direction": "horizontal", "spacing": 16 },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard1",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard2",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard3",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard4",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "CardRow2",
+                    "layout": { "direction": "horizontal", "spacing": 16 },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard5",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard6",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard7",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard8",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "frame",
+                    "name": "CardRow3",
+                    "layout": { "direction": "horizontal", "spacing": 16 },
+                    "children": [
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard9",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard10",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard11",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      },
+                      {
+                        "type": "component-instance",
+                        "name": "WorkflowCard12",
+                        "nodeId": "11:5516",
+                        "style": { "dimensions": { "width": 266, "height": 180 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -179,6 +179,8 @@ async function handleCommand(command, params) {
       return await flattenNode(params);
     case "insert_child":
       return await insertChild(params);
+    case "set_instance_overrides":
+      return await setInstanceOverrides(params);
     case "create_ellipse":
       return await createEllipse(params);
     case "create_polygon":
@@ -871,11 +873,17 @@ async function createComponentInstance(params) {
         throw new Error(`Component not found with ID: ${nodeId}`);
       }
 
-      if (node.type !== "COMPONENT" && node.type !== "COMPONENT_SET") {
+      if (node.type === "COMPONENT_SET") {
+        const variant = node.defaultVariant || (node.children && node.children[0]);
+        if (!variant) {
+          throw new Error(`Component set ${nodeId} does not have a default variant`);
+        }
+        component = variant;
+      } else if (node.type === "COMPONENT") {
+        component = node;
+      } else {
         throw new Error(`Node ${nodeId} is not a component (type: ${node.type})`);
       }
-
-      component = node;
       console.log(`Component found locally: ${component.name}`);
 
     } else if (componentKey) {
@@ -1029,6 +1037,141 @@ async function createComponentInstance(params) {
       throw new Error(`Error creating component instance: ${error.message}`);
     }
   }
+}
+
+function normalizePathSegments(instance, path = []) {
+  if (!Array.isArray(path)) {
+    return [];
+  }
+  if (path.length > 0 && path[0] === instance.name) {
+    return path.slice(1);
+  }
+  return path;
+}
+
+function findNodesByPath(node, path, depth = 0) {
+  if (depth >= path.length) {
+    return [node];
+  }
+
+  if (!("children" in node)) {
+    return [];
+  }
+
+  const segment = path[depth];
+  if (typeof segment !== "number") {
+    throw new Error(`Path segment must be numeric, received ${segment}`);
+  }
+
+  if (segment < 0 || segment >= node.children.length) {
+    throw new Error(`Path index ${segment} out of bounds for node ${node.name}`);
+  }
+
+  const child = node.children[segment];
+  return findNodesByPath(child, path, depth + 1);
+}
+
+function formatOverridePath(path) {
+  if (Array.isArray(path)) {
+    return path.join(" > ");
+  }
+  return "(unknown path)";
+}
+
+function notifyOverrideIssue(message) {
+  console.log(`[Overrides] ${message}`);
+}
+
+async function setInstanceOverrides(params) {
+  const { instanceId, overrides } = params || {};
+
+  if (!instanceId) {
+    throw new Error("Missing instanceId parameter");
+  }
+
+  if (
+    !overrides ||
+    (!overrides.properties && (!overrides.texts || overrides.texts.length === 0))
+  ) {
+    return { instanceId, propertiesUpdated: 0, textsUpdated: 0 };
+  }
+
+  const instance = await figma.getNodeByIdAsync(instanceId);
+  if (!instance || instance.type !== "INSTANCE") {
+    throw new Error(`Instance not found with ID: ${instanceId}`);
+  }
+
+  let propertiesUpdated = 0;
+  let textsUpdated = 0;
+
+  if (overrides.properties) {
+    try {
+      instance.setProperties(overrides.properties);
+      propertiesUpdated = Object.keys(overrides.properties).length;
+    } catch (error) {
+      console.warn("Failed to set component properties:", error);
+      notifyOverrideIssue(
+        `${instance.name}: プロパティ更新に失敗しました (${error.message || error})`
+      );
+    }
+  }
+
+  if (overrides.texts && overrides.texts.length > 0) {
+    for (const textOverride of overrides.texts) {
+      const normalizedPath = normalizePathSegments(instance, textOverride.path);
+      let targetNodes = [];
+
+      try {
+        targetNodes = normalizedPath.length
+          ? findNodesByPath(instance, normalizedPath)
+          : [];
+      } catch (error) {
+        notifyOverrideIssue(
+          `${instance.name}: パス ${formatOverridePath(
+            textOverride.path
+          )} の検索に失敗 (${error.message || error})`
+        );
+        continue;
+      }
+
+      if (targetNodes.length === 0) {
+        const pathLabel = formatOverridePath(textOverride.path);
+        console.warn(`Text override path not found for ${pathLabel}`);
+        notifyOverrideIssue(
+          `${instance.name}: パス ${pathLabel} が見つかりません`
+        );
+        continue;
+      }
+
+      for (const node of targetNodes) {
+        if (node.type !== "TEXT") {
+          continue;
+        }
+
+        try {
+          await figma.loadFontAsync(node.fontName);
+          node.characters = textOverride.value;
+          textsUpdated += 1;
+        } catch (error) {
+          console.warn(
+            `Failed to update text for node ${node.name}:`,
+            error.message
+          );
+          notifyOverrideIssue(
+            `${instance.name}: パス ${formatOverridePath(
+              textOverride.path
+            )} の更新に失敗 (${error.message || error})`
+          );
+        }
+      }
+    }
+  }
+
+  return {
+    instanceId,
+    propertiesUpdated,
+    textsUpdated,
+  };
 }
 
 async function exportNodeAsImage(params) {
@@ -2175,7 +2318,9 @@ async function setAutoLayout(params) {
     primaryAxisAlignItems, 
     counterAxisAlignItems, 
     layoutWrap, 
-    strokesIncludedInLayout 
+    strokesIncludedInLayout,
+    primaryAxisSizingMode,
+    counterAxisSizingMode
   } = params || {};
 
   if (!nodeId) {
@@ -2229,6 +2374,14 @@ async function setAutoLayout(params) {
     // Configure stroke inclusion
     if (strokesIncludedInLayout !== undefined) {
       node.strokesIncludedInLayout = strokesIncludedInLayout;
+    }
+
+    if (primaryAxisSizingMode !== undefined) {
+      node.primaryAxisSizingMode = primaryAxisSizingMode;
+    }
+
+    if (counterAxisSizingMode !== undefined) {
+      node.counterAxisSizingMode = counterAxisSizingMode;
     }
   }
 
