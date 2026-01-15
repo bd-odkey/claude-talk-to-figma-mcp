@@ -10,7 +10,9 @@
       "Bash(curl:*)",
       "Bash(bun build:*)",
       "Bash(cat:*)",
-      "Bash(echo:*)"
+      "Bash(echo:*)",
+      "Bash(bun run:*)",
+      "Bash(bun:*)"
     ],
     "deny": [],
     "ask": []

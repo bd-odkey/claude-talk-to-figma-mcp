@@ -148,6 +148,33 @@ export function filterFigmaNode(node: any) {
 }
 
 /**
+ * Lightweight version of filterFigmaNode that only includes essential structure info
+ * Used for reducing component details output size
+ * @param node - The Figma node to filter
+ * @returns Minimal node structure or null if should be ignored
+ */
+export function filterFigmaNodeLightweight(node: any) {
+  // Skip VECTOR type nodes
+  if (node.type === "VECTOR") {
+    return null;
+  }
+
+  const filtered: any = {
+    id: node.id,
+    name: node.name,
+    type: node.type,
+  };
+
+  if (node.children) {
+    filtered.children = node.children
+      .map((child: any) => filterFigmaNodeLightweight(child))
+      .filter((child: any) => child !== null);
+  }
+
+  return filtered;
+}
+
+/**
  * Procesa un nodo de respuesta de Figma para propósitos de logging.
  * @param result - El resultado a procesar
  * @returns El resultado original sin modificaciones

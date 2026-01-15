@@ -24,21 +24,21 @@ export interface ComponentNodeDefinition {
 export interface ComponentPropertyInfo {
   nodeId: string;
   name: string;
-  path: string[];
+  path: number[];
   properties: Record<string, unknown>;
 }
 
 export interface ComponentTextNodeInfo {
   nodeId: string;
   name: string;
-  path: string[];
+  path: number[];
   characters: string;
 }
 
 export interface ComponentFillLayerInfo {
   nodeId: string;
   name: string;
-  path: string[];
+  path: number[];
   fills: Array<Record<string, unknown>>;
 }
 

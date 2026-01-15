@@ -1,0 +1,674 @@
+{
+  "design": {
+    "meta": {
+      "name": "経理ワークフロー一覧",
+      "description": "社内経理のエージェント（ワークフロー）一覧ページ",
+      "artboardSize": {
+        "width": 1440,
+        "height": 1800
+      },
+      "designSystem": {
+        "colors": {
+          "white": "#FFFFFF",
+          "border": "#D1DBE1",
+          "primary": "#006CB9",
+          "background": "#F5F7FA",
+          "textPrimary": "#22272C",
+          "textSecondary": "#506A79"
+        },
+        "spacing": {
+          "lg": 32,
+          "md": 24,
+          "sm": 16,
+          "xl": 48,
+          "xs": 8
+        }
+      }
+    },
+    "rootFrame": {
+      "name": "経理ワークフロー一覧ページ",
+      "type": "frame",
+      "style": {
+        "fill": [
+          {
+            "type": "solid",
+            "color": "#F5F7FA"
+          }
+        ],
+        "dimensions": {
+          "width": 1440,
+          "height": 1800
+        }
+      },
+      "layout": {
+        "enabled": true,
+        "spacing": 0,
+        "direction": "horizontal"
+      },
+      "children": [
+        {
+          "name": "GlobalMenu",
+          "type": "component-instance",
+          "nodeId": "35:6765"
+        },
+        {
+          "name": "MainContent",
+          "type": "frame",
+          "style": {
+            "fill": [
+              {
+                "type": "solid",
+                "color": "#F5F7FA"
+              }
+            ],
+            "dimensions": {
+              "width": 1160,
+              "height": 1800
+            }
+          },
+          "layout": {
+            "enabled": true,
+            "spacing": 0,
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "name": "PageHeader",
+              "type": "component-instance",
+              "nodeId": "32:2044",
+              "overrides": {
+                "texts": [
+                  {
+                    "path": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ],
+                    "value": "経理ワークフロー"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "ContentArea",
+              "type": "frame",
+              "style": {
+                "fill": [
+                  {
+                    "type": "solid",
+                    "color": "#F5F7FA"
+                  }
+                ],
+                "dimensions": {
+                  "width": 1160,
+                  "height": 1720
+                }
+              },
+              "layout": {
+                "enabled": true,
+                "padding": {
+                  "all": 24
+                },
+                "spacing": 48,
+                "direction": "vertical"
+              },
+              "children": [
+                {
+                  "name": "Section_ExpenseReimbursement",
+                  "type": "frame",
+                  "layout": {
+                    "enabled": true,
+                    "spacing": 16,
+                    "direction": "vertical"
+                  },
+                  "children": [
+                    {
+                      "name": "SectionHeader1",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 4,
+                        "direction": "vertical"
+                      },
+                      "children": [
+                        {
+                          "name": "SectionTitle1",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#22272C"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 32
+                            }
+                          },
+                          "content": "経費精算"
+                        },
+                        {
+                          "name": "SectionDesc1",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#506A79"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 24
+                            }
+                          },
+                          "content": "経費申請・精算に関するワークフローを自動化します"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "CardGrid1",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 24,
+                        "direction": "horizontal"
+                      },
+                      "children": [
+                        {
+                          "name": "AgentCard_Expense1",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "経費申請サポート"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "経費申請書の作成をAIがサポート。領収書から自動で項目を抽出します"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_Expense2",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "領収書読み取り"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "領収書画像をアップロードするだけで自動でデータ化します"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_Expense3",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "出張費精算"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "出張の交通費・宿泊費をまとめて精算。規定チェックも自動で行います"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Section_Payment",
+                  "type": "frame",
+                  "layout": {
+                    "enabled": true,
+                    "spacing": 16,
+                    "direction": "vertical"
+                  },
+                  "children": [
+                    {
+                      "name": "SectionHeader2",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 4,
+                        "direction": "vertical"
+                      },
+                      "children": [
+                        {
+                          "name": "SectionTitle2",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#22272C"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 32
+                            }
+                          },
+                          "content": "支払い・請求"
+                        },
+                        {
+                          "name": "SectionDesc2",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#506A79"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 24
+                            }
+                          },
+                          "content": "支払処理や請求書管理を効率化するワークフローです"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "CardGrid2",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 24,
+                        "direction": "horizontal"
+                      },
+                      "children": [
+                        {
+                          "name": "AgentCard_Payment1",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "請求書作成"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "取引先情報と明細から請求書を自動生成。フォーマットも自由に選択可能"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_Payment2",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "支払処理"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "請求書の内容を確認し、支払い処理を自動化。承認フローも管理できます"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_Payment3",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "入金確認"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "銀行口座の入金情報と請求書を自動照合。消込作業を効率化します"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Section_Budget",
+                  "type": "frame",
+                  "layout": {
+                    "enabled": true,
+                    "spacing": 16,
+                    "direction": "vertical"
+                  },
+                  "children": [
+                    {
+                      "name": "SectionHeader3",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 4,
+                        "direction": "vertical"
+                      },
+                      "children": [
+                        {
+                          "name": "SectionTitle3",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#22272C"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 32
+                            }
+                          },
+                          "content": "予算・管理"
+                        },
+                        {
+                          "name": "SectionDesc3",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#506A79"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 24
+                            }
+                          },
+                          "content": "予算管理やレポート作成を支援するワークフローです"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "CardGrid3",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 24,
+                        "direction": "horizontal"
+                      },
+                      "children": [
+                        {
+                          "name": "AgentCard_Budget1",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "予算管理"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "部門別の予算と実績を比較。差異分析レポートを自動生成します"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_Budget2",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "月次レポート"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "月次の経理データを集計し、レポートを自動作成。グラフも含みます"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_Budget3",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "監査対応"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "監査に必要な書類を自動で整理。チェックリストに沿って準備します"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Section_Application",
+                  "type": "frame",
+                  "layout": {
+                    "enabled": true,
+                    "spacing": 16,
+                    "direction": "vertical"
+                  },
+                  "children": [
+                    {
+                      "name": "SectionHeader4",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 4,
+                        "direction": "vertical"
+                      },
+                      "children": [
+                        {
+                          "name": "SectionTitle4",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#22272C"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 32
+                            }
+                          },
+                          "content": "申請・承認"
+                        },
+                        {
+                          "name": "SectionDesc4",
+                          "type": "text",
+                          "style": {
+                            "fill": [
+                              {
+                                "type": "solid",
+                                "color": "#506A79"
+                              }
+                            ],
+                            "dimensions": {
+                              "height": 24
+                            }
+                          },
+                          "content": "各種申請と承認プロセスを効率化するワークフローです"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "CardGrid4",
+                      "type": "frame",
+                      "layout": {
+                        "enabled": true,
+                        "spacing": 24,
+                        "direction": "horizontal"
+                      },
+                      "children": [
+                        {
+                          "name": "AgentCard_App1",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "稟議書作成"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "稟議書のドラフトを自動作成。過去の承認事例も参照できます"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_App2",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "契約書チェック"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "契約書の内容をAIがチェック。リスクのある条項を自動で指摘します"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "AgentCard_App3",
+                          "type": "component-instance",
+                          "nodeId": "35:8946",
+                          "overrides": {
+                            "texts": [
+                              {
+                                "path": [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "value": "承認状況確認"
+                              },
+                              {
+                                "path": [
+                                  1,
+                                  1
+                                ],
+                                "value": "各申請の承認状況を一覧で確認。リマインダー送信も自動化します"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -710,7 +710,7 @@ export function registerCreationTools(server: McpServer): void {
                   ).optional().describe("Component property overrides keyed by property name"),
                   texts: z.array(
                     z.object({
-                      path: z.array(z.string()).min(1).describe("Component node path from metadata (e.g., editable.textNodes)"),
+                      path: z.array(z.number()).min(1).describe("Component node path from metadata (e.g., editable.textNodes)"),
                       value: z.string().describe("Replacement text content")
                     })
                   ).optional().describe("List of text overrides resolved by node path")

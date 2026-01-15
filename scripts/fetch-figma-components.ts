@@ -110,8 +110,9 @@ function extractEditableMetadata(
     return editable;
   }
 
-  const walk = (node: ComponentNodeDefinition, path: string[]) => {
-    const nextPath = [...path, node.name || node.id];
+  const walk = (node: ComponentNodeDefinition, path: number[], parentChildren?: ComponentNodeDefinition[], isRoot: boolean = false) => {
+    // For root component, don't include it in the path
+    const nextPath = isRoot ? [] : (parentChildren ? [...path, parentChildren.indexOf(node)] : path);
 
     if (node.componentProperties) {
       editable.properties.push({
@@ -141,11 +142,11 @@ function extractEditableMetadata(
     }
 
     if (node.children && node.children.length > 0) {
-      node.children.forEach((child) => walk(child, nextPath));
+      node.children.forEach((child) => walk(child, nextPath, node.children, false));
     }
   };
 
-  walk(structure, []);
+  walk(structure, [], undefined, true);
   return editable;
 }
 

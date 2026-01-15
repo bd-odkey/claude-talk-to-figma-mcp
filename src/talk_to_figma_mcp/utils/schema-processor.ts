@@ -95,7 +95,7 @@ interface SchemaDesign {
 type AxisSizingMode = "FIXED" | "AUTO";
 
 interface TextOverride {
-  path: string[];
+  path: number[];
   value: string;
 }
 
@@ -125,7 +125,7 @@ function getAutoLayoutSizingModes(
   layout: AutoLayout | undefined,
   style?: NodeStyle
 ): { primaryAxisSizingMode: AxisSizingMode; counterAxisSizingMode: AxisSizingMode } | null {
-  if (!layout?.enabled) {
+  if (!layout || (layout.enabled === false)) {
     return null;
   }
 
@@ -207,8 +207,8 @@ async function processChildren(
           });
         }
 
-        // Set auto-layout for child frame if specified
-        if ((child as any).layout?.enabled) {
+        // Set auto-layout for child frame if specified (default enabled unless explicitly disabled)
+        if ((child as any).layout && (child as any).layout.enabled !== false) {
           const layout = (child as any).layout as AutoLayout;
           const sizingModes = getAutoLayoutSizingModes(layout, child.style);
           await sendCommandToFigma("set_auto_layout", {
@@ -320,9 +320,9 @@ export async function processSchemaDesign(
 
     log(`✅ Created root frame: ${rootFrame.name} (ID: ${rootFrame.id})`);
 
-    // Set auto-layout for root frame if specified
+    // Set auto-layout for root frame if specified (default enabled unless explicitly disabled)
     const rootFrameLayout = (design.rootFrame as any).layout as AutoLayout | undefined;
-    if (rootFrameLayout?.enabled) {
+    if (rootFrameLayout && rootFrameLayout.enabled !== false) {
       const sizingModes = getAutoLayoutSizingModes(rootFrameLayout, design.rootFrame.style);
       await sendCommandToFigma("set_auto_layout", {
         nodeId: rootFrame.id,
